@@ -647,7 +647,10 @@
                     <div
                         class="bg-white rounded-2xl shadow-card border border-wahdah-100/80 p-5 flex items-center justify-between">
                         <div>
-                            <p class="text-wahdah-600 text-xs font-semibold mb-1">Rata-rata Ketercapaian Target Umum</p>
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <p class="text-wahdah-600 text-xs font-semibold">Rata-rata Ketercapaian Target Umum</p>
+                                <button type="button" onclick="showAturanPenaltiModal()" class="text-wahdah-400 hover:text-wahdah-600 text-xs" title="Lihat aturan penalti keterlambatan"><i class="fa-solid fa-circle-info"></i></button>
+                            </div>
                             <div class="flex items-baseline gap-1.5">
                                 <span id="dashCapaianUmum" class="text-3xl font-extrabold text-wahdah-900">-</span>
                                 <span id="dashCapaianUmumPct" class="text-sm text-wahdah-600 font-bold d-none">%</span>
@@ -657,6 +660,7 @@
                                     style="width:0%"></div>
                             </div>
                             <p id="dashCapaianUmumDeptCount" class="text-[10px] text-gray-400 font-medium mt-1.5"></p>
+                            <p id="dashCapaianUmumBase" class="text-[10px] text-wahdah-600 font-medium mt-0.5 d-none"></p>
                         </div>
                         <div
                             class="w-12 h-12 rounded-2xl bg-wahdah-50 flex items-center justify-center text-xl text-wahdah-600 border border-wahdah-200 shrink-0">
@@ -666,8 +670,10 @@
                     <div
                         class="bg-white rounded-2xl shadow-card border border-wahdah-100/80 p-5 flex items-center justify-between">
                         <div>
-                            <p class="text-purple-600 text-xs font-semibold mb-1">Rata-rata Ketercapaian Target Primer
-                            </p>
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <p class="text-purple-600 text-xs font-semibold">Rata-rata Ketercapaian Target Primer</p>
+                                <button type="button" onclick="showAturanPenaltiModal()" class="text-purple-400 hover:text-purple-600 text-xs" title="Lihat aturan penalti keterlambatan"><i class="fa-solid fa-circle-info"></i></button>
+                            </div>
                             <div class="flex items-baseline gap-1.5">
                                 <span id="dashCapaianPrimer" class="text-3xl font-extrabold text-purple-900">-</span>
                                 <span id="dashCapaianPrimerPct"
@@ -678,6 +684,7 @@
                                     style="width:0%"></div>
                             </div>
                             <p id="dashCapaianPrimerDeptCount" class="text-[10px] text-gray-400 font-medium mt-1.5"></p>
+                            <p id="dashCapaianPrimerBase" class="text-[10px] text-purple-600 font-medium mt-0.5 d-none"></p>
                         </div>
                         <div
                             class="w-12 h-12 rounded-2xl bg-purple-50 flex items-center justify-center text-xl text-purple-600 border border-purple-200 shrink-0">
@@ -912,11 +919,11 @@
                                     <th class="text-left font-bold px-6 py-3.5">Nama Departemen</th>
                                     <th class="text-left font-bold px-4 py-3.5">Ketua Departemen</th>
                                     <th class="text-center font-bold px-4 py-3.5">Target Umum <span
-                                            class="block text-[9px] font-medium normal-case text-wahdah-500">otomatis
-                                            dari proker</span></th>
+                                            class="block text-[9px] font-medium normal-case text-wahdah-500">rata-rata
+                                            nilai proker</span></th>
                                     <th class="text-center font-bold px-4 py-3.5">Target Primer <span
-                                            class="block text-[9px] font-medium normal-case text-wahdah-500">otomatis
-                                            dari proker</span></th>
+                                            class="block text-[9px] font-medium normal-case text-wahdah-500">rata-rata
+                                            nilai proker</span></th>
                                     <th class="text-center font-bold px-4 py-3.5">Jumlah Proker</th>
                                     <th class="text-center font-bold px-6 py-3.5">Aksi</th>
                                 </tr>
@@ -1013,6 +1020,10 @@
                                 <option value="Terkendala">Terkendala</option>
                             </select>
                         </div>
+                        <button onclick="showAturanPenaltiModal()"
+                            class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold rounded-lg border border-amber-200 transition-colors flex items-center gap-1.5 shrink-0 self-end sm:self-auto" title="Lihat Aturan Penalti">
+                            <i class="fa-solid fa-circle-info"></i> Aturan Penalti
+                        </button>
                         <!-- FEATURE #2: Excel export di Persetujuan -->
                         <button onclick="exportProkerExcel()"
                             class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-lg border border-emerald-200 transition-colors flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
@@ -1029,6 +1040,7 @@
                                     <th class="text-left font-bold px-4 py-3.5">Target</th>
                                     <th class="text-center font-bold px-4 py-3.5">Realisasi</th>
                                     <th class="text-center font-bold px-4 py-3.5">Progress</th>
+                                    <th class="text-center font-bold px-4 py-3.5 min-w-[130px]">Nilai Akhir</th>
                                     <th class="text-right font-bold px-4 py-3.5 min-w-[160px]">Anggaran (R / A)</th>
                                     <th class="text-center font-bold px-4 py-3.5">Status</th>
                                     <th class="text-center font-bold px-4 py-3.5">Progres LPJ</th>
@@ -1250,6 +1262,10 @@
                             </select>
                         </div>
                         <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                            <button onclick="showAturanPenaltiModal()"
+                                class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold rounded-lg border border-amber-200 transition-colors flex items-center gap-1.5" title="Lihat Aturan Penalti">
+                                <i class="fa-solid fa-circle-info"></i> Aturan Penalti
+                            </button>
                             <button onclick="exportProkerPDF()"
                                 class="px-3 py-1.5 bg-wahdah-50 hover:bg-wahdah-100 text-wahdah-700 text-xs font-semibold rounded-lg border border-wahdah-200 transition-colors flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-pdf"></i> Export PDF
@@ -1269,6 +1285,7 @@
                                     <th class="text-left font-bold px-4 py-3.5">Target</th>
                                     <th class="text-center font-bold px-4 py-3.5">Realisasi</th>
                                     <th class="text-center font-bold px-4 py-3.5 min-w-[130px]">Progress (%)</th>
+                                    <th class="text-center font-bold px-4 py-3.5 min-w-[130px]">Nilai Akhir</th>
                                     <th class="text-right font-bold px-4 py-3.5 min-w-[160px]">Anggaran (R / A)</th>
                                     <th class="text-center font-bold px-4 py-3.5">Status</th>
                                     <th class="text-center font-bold px-4 py-3.5">Progres LPJ</th>
@@ -1462,6 +1479,10 @@
                             </select>
                         </div>
                         <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                            <button onclick="showAturanPenaltiModal()"
+                                class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold rounded-lg border border-amber-200 transition-colors flex items-center gap-1.5" title="Lihat Aturan Penalti">
+                                <i class="fa-solid fa-circle-info"></i> Aturan Penalti
+                            </button>
                             <button onclick="exportProkerPDF()"
                                 class="px-3 py-1.5 bg-wahdah-50 hover:bg-wahdah-100 text-wahdah-700 text-xs font-semibold rounded-lg border border-wahdah-200 transition-colors flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-pdf"></i> Export PDF
@@ -1481,6 +1502,7 @@
                                     <th class="text-left font-bold px-4 py-3.5">Target</th>
                                     <th class="text-center font-bold px-4 py-3.5">Realisasi</th>
                                     <th class="text-center font-bold px-4 py-3.5 min-w-[130px]">Progress (%)</th>
+                                    <th class="text-center font-bold px-4 py-3.5 min-w-[130px]">Nilai Akhir</th>
                                     <th class="text-right font-bold px-4 py-3.5 min-w-[160px]">Anggaran (R / A)</th>
                                     <th class="text-center font-bold px-4 py-3.5">Status</th>
                                     <th class="text-center font-bold px-4 py-3.5">Progres LPJ</th>
@@ -2051,15 +2073,61 @@
                     <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
+
+            <!-- Ringkasan Skor & Penalti Proker -->
+            <div id="laporanScoreSummaryCard" class="p-3.5 bg-gradient-to-r from-wahdah-50 to-emerald-50 rounded-2xl border border-wahdah-100 mb-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-wahdah-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-gauge-high text-wahdah-600"></i> Nilai Kinerja &amp; Ketepatan Waktu
+                    </span>
+                    <button type="button" onclick="showAturanPenaltiModal()" class="text-[11px] text-wahdah-700 hover:text-wahdah-900 font-semibold flex items-center gap-1" title="Lihat Aturan Penalti">
+                        <i class="fa-solid fa-circle-info"></i> Aturan Penalti
+                    </button>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="bg-white/80 rounded-xl p-2 border border-wahdah-100">
+                        <p class="text-[10px] text-gray-500 font-medium">Nilai Dasar</p>
+                        <p id="modalScoreNilaiDasar" class="text-sm font-extrabold text-wahdah-900">-</p>
+                    </div>
+                    <div class="bg-white/80 rounded-xl p-2 border border-wahdah-100">
+                        <p class="text-[10px] text-gray-500 font-medium">Penalti</p>
+                        <p id="modalScorePenalti" class="text-sm font-extrabold text-rose-600">-</p>
+                    </div>
+                    <div class="bg-white/80 rounded-xl p-2 border border-wahdah-100">
+                        <p class="text-[10px] text-gray-500 font-medium">Nilai Akhir</p>
+                        <p id="modalScoreNilaiAkhir" class="text-sm font-extrabold text-wahdah-900">-</p>
+                    </div>
+                    <div class="bg-white/80 rounded-xl p-2 border border-wahdah-100 flex flex-col justify-center items-center">
+                        <p class="text-[10px] text-gray-500 font-medium mb-0.5">Ketepatan</p>
+                        <div id="modalScoreStatusBadge" class="text-xs">-</div>
+                    </div>
+                </div>
+                <p id="modalScoreRincian" class="text-[10px] text-gray-500 mt-2 text-center"></p>
+            </div>
             <div id="laporanRealisasiReadOnly" class="d-none">
+                <!-- Header Info Program & Jadwal di Mode Lihat / Admin -->
+                <div class="p-3.5 bg-wahdah-50/70 rounded-2xl border border-wahdah-100 mb-3 flex items-start justify-between gap-3">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[11px] text-wahdah-600 font-medium">Program Kerja:</p>
+                        <p class="text-sm font-extrabold text-wahdah-900 mt-0.5 leading-tight" id="laporanReadOnlyNamaProgram">-</p>
+                        <p class="text-xs text-wahdah-700 mt-1 font-medium" id="laporanReadOnlyRencanaTanggal"></p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-[11px] text-wahdah-600 font-medium">Target:</p>
+                        <p class="text-xs font-bold text-wahdah-800 mt-0.5" id="laporanReadOnlyTargetInfo">-</p>
+                        <p class="text-[10px] text-gray-400 font-mono mt-0.5" id="laporanReadOnlyIdProker"></p>
+                    </div>
+                </div>
                 <div id="laporanRealisasiHistory" class="space-y-2 max-h-[300px] overflow-y-auto"></div>
             </div>
             <div id="laporanRealisasiForm" class="space-y-4">
                 <div class="p-3.5 bg-wahdah-50/70 rounded-2xl border border-wahdah-100 mb-2">
                     <p class="text-[11px] text-wahdah-600 font-medium">Program Kerja:</p>
                     <p class="text-sm font-extrabold text-wahdah-900 mt-0.5" id="laporanFormNamaProgram">-</p>
-                    <p class="text-xs text-wahdah-700 mt-1">Target: <span id="laporanFormTargetInfo"
-                            class="font-bold"></span></p>
+                    <div class="flex items-center justify-between text-xs text-wahdah-700 mt-1">
+                        <span>Target: <span id="laporanFormTargetInfo" class="font-bold"></span></span>
+                        <span id="laporanRencanaTanggal" class="text-gray-500 text-[11px]"></span>
+                    </div>
                 </div>
                 <form id="formLaporanRealisasi" onsubmit="event.preventDefault(); submitLaporanRealisasi();"
                     class="space-y-4">
@@ -2099,6 +2167,7 @@
                             accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                             onchange="validateLpjFileInput(this)"
                             class="w-full rounded-xl border border-wahdah-200 px-3 py-2 text-xs focus:ring-2 focus:ring-wahdah-500 outline-none file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-wahdah-50 file:text-wahdah-700 hover:file:bg-wahdah-100 cursor-pointer">
+                        <div id="laporanFileSelectedInfo" class="d-none mt-1.5 p-2 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 font-medium flex items-center gap-1.5"></div>
                         <p class="text-[11px] text-gray-500 mt-1">Format yang diterima: PDF atau Word (.pdf, .doc,
                             .docx), maksimal 8 MB.</p>
                         <p id="laporanFileCurrent" class="d-none text-[11px] text-gray-500 mt-1">
@@ -2148,8 +2217,7 @@
                 <div
                     class="rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-2.5 text-[11px] text-sky-800 leading-relaxed">
                     <i class="fa-solid fa-calculator mr-1"></i>
-                    <b>Target Umum &amp; Primer</b> dihitung otomatis dari total target seluruh program kerja yang
-                    diinput departemen (berdasarkan Kategori Target tiap proker).
+                    <b>Target Umum &amp; Primer</b> dihitung dari rata-rata nilai proker pada kategori masing-masing.
                 </div>
                 <div class="mt-6 flex justify-end gap-3 pt-4 border-t border-wahdah-50">
                     <button type="button" onclick="closeModal('modalAddDepartemen')"
@@ -2190,8 +2258,7 @@
                 <div
                     class="rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-2.5 text-[11px] text-sky-800 leading-relaxed">
                     <i class="fa-solid fa-calculator mr-1"></i>
-                    <b>Target Umum &amp; Primer</b> dihitung otomatis dari total target seluruh program kerja yang
-                    diinput departemen (berdasarkan Kategori Target tiap proker).
+                    <b>Target Umum &amp; Primer</b> dihitung dari rata-rata nilai proker pada kategori masing-masing.
                 </div>
                 <div class="mt-6 flex justify-end gap-3 pt-4 border-t border-wahdah-50">
                     <button type="button" onclick="closeModal('modalEditDepartemen')"
@@ -2442,7 +2509,7 @@
             // Configuration URL (Optional fallback for external REST testing)
             // WAJIB DIISI: Tempel URL Web App hasil "Deploy" dari Google Apps Script di sini.
             // Contoh: https://script.google.com/macros/s/AKfycbx.../exec
-            const API_URL = "https://kpidepartemen.wahdahislamiyahmakassar.my.id/index.php ";
+            const API_URL = "https://kpidepartemen.wahdahislamiyahmakassar.my.id/index.php";
 
             const Auth = {
                 setToken: (token) => sessionStorage.setItem('kpi_token', token),
@@ -2760,55 +2827,116 @@
                                 res = { success: true, message: 'Departemen diperbarui', data: Object.assign({}, d) };
                             }
                         } else if (action === 'getKetercapaianTarget') {
-                            const activeProker = (MOCK_DB.proker || []).filter(p => String(p.is_deleted || 'false') !== 'true');
-                            const prokerByDept = {};
-                            activeProker.forEach(p => {
-                                const idD = p.id_departemen;
-                                const kat = p.kategori_target === 'Primer' ? 'Primer' : 'Umum';
-                                const real = parseFloat(p.realisasi_angka || 0) || 0;
-                                const tgt = parseFloat(p.target_angka || 0) || 0;
-                                if (!prokerByDept[idD]) prokerByDept[idD] = { umum: 0, primer: 0, tUmum: 0, tPrimer: 0 };
-                                if (kat === 'Primer') { prokerByDept[idD].primer += real; prokerByDept[idD].tPrimer += tgt; }
-                                else { prokerByDept[idD].umum += real; prokerByDept[idD].tUmum += tgt; }
+                            const logsByProker = {};
+                            (MOCK_DB.realisasiLog || []).forEach(l => {
+                                const pid = String(l.id_proker);
+                                if (!logsByProker[pid]) logsByProker[pid] = [];
+                                logsByProker[pid].push(l);
                             });
-
-                            let sUmum = 0, cUmum = 0, sPrimer = 0, cPrimer = 0;
-                            const perDept = (MOCK_DB.departemen || []).map(d => {
-                                const tuSum = (prokerByDept[d.id_departemen] && prokerByDept[d.id_departemen].tUmum) || 0;
-                                const tpSum = (prokerByDept[d.id_departemen] && prokerByDept[d.id_departemen].tPrimer) || 0;
-                                const tu = tuSum > 0 ? tuSum : null;
-                                const tp = tpSum > 0 ? tpSum : null;
-                                const ru = (prokerByDept[d.id_departemen] && prokerByDept[d.id_departemen].umum) || 0;
-                                const rp = (prokerByDept[d.id_departemen] && prokerByDept[d.id_departemen].primer) || 0;
-                                const cu = tu > 0 ? Math.round((ru / tu) * 100 * 10) / 10 : null;
-                                const cp = tp > 0 ? Math.round((rp / tp) * 100 * 10) / 10 : null;
-                                if (cu !== null) { sUmum += Math.min(100, cu); cUmum++; }
-                                if (cp !== null) { sPrimer += Math.min(100, cp); cPrimer++; }
-                                return {
-                                    id_departemen: d.id_departemen,
-                                    nama_departemen: d.nama_departemen,
-                                    target_umum: tu,
-                                    target_primer: tp,
-                                    realisasi_umum: ru,
-                                    realisasi_primer: rp,
-                                    capaian_umum: cu,
-                                    capaian_primer: cp
-                                };
-                            });
+                            const ket = hitungKetercapaianDepartemen(MOCK_DB.proker, logsByProker, MOCK_DB.departemen);
                             res = {
                                 success: true,
-                                data: {
-                                    per_departemen: perDept,
-                                    rata_capaian_umum: cUmum > 0 ? Math.round(sUmum / cUmum * 10) / 10 : null,
-                                    rata_capaian_primer: cPrimer > 0 ? Math.round(sPrimer / cPrimer * 10) / 10 : null
-                                }
+                                data: ket,
+                                per_departemen: ket.per_departemen,
+                                rata_capaian_umum: ket.rata_capaian_umum,
+                                rata_capaian_primer: ket.rata_capaian_primer
                             };
                         } else if (action === 'exportKetercapaianToExcel') {
-                            res = { success: true, data: { title: 'Ketercapaian Target (mock)', filename: 'Ketercapaian_mock', sheetName: 'Data', headers: ['Departemen', 'Target Umum', 'Realisasi Umum'], rows: (MOCK_DB.departemen || []).map(d => [d.nama_departemen, '-', 0]) } };
-                        } else if (action === 'exportProkerToExcel') {
-                            res = { success: true, data: { title: 'Laporan Proker (mock)', filename: 'Proker_mock', sheetName: 'Data', headers: ['ID Proker', 'Nama Program'], rows: (MOCK_DB.proker || []).map(p => [p.id_proker, p.nama_program]) } };
-                        } else if (action === 'exportEvaluasiToExcel') {
-                            res = { success: true, data: { title: 'Laporan Evaluasi (mock)', filename: 'Evaluasi_mock', sheetName: 'Data', headers: ['ID Evaluasi', 'Periode'], rows: (MOCK_DB.evaluasi || []).map(x => [x.id_evaluasi, x.periode]) } };
+                            const logsByProker = {};
+                            (MOCK_DB.realisasiLog || []).forEach(l => {
+                                const pid = String(l.id_proker);
+                                if (!logsByProker[pid]) logsByProker[pid] = [];
+                                logsByProker[pid].push(l);
+                            });
+                            const ket = hitungKetercapaianDepartemen(MOCK_DB.proker, logsByProker, MOCK_DB.departemen);
+                            const headers = [
+                                "Departemen",
+                                "Target Umum", "Realisasi Umum", "Jml Proker Umum", "Rata Dasar Umum (%)", "Capaian Umum (%)",
+                                "Target Primer", "Realisasi Primer", "Jml Proker Primer", "Rata Dasar Primer (%)", "Capaian Primer (%)"
+                            ];
+                            const rows = (ket.per_departemen || []).map(d => [
+                                d.nama_departemen,
+                                d.target_umum !== null ? d.target_umum : '-',
+                                d.realisasi_umum,
+                                d.jumlah_proker_umum,
+                                d.nilai_dasar_umum !== null ? d.nilai_dasar_umum + '%' : '-',
+                                d.capaian_umum !== null ? d.capaian_umum + '%' : '-',
+                                d.target_primer !== null ? d.target_primer : '-',
+                                d.realisasi_primer,
+                                d.jumlah_proker_primer,
+                                d.nilai_dasar_primer !== null ? d.nilai_dasar_primer + '%' : '-',
+                                d.capaian_primer !== null ? d.capaian_primer + '%' : '-'
+                            ]);
+                            res = { success: true, data: { title: 'Laporan Ketercapaian Target Umum dan Primer (mock)', filename: 'Ketercapaian_mock', sheetName: 'Data', orientation: 'landscape', headers: headers, rows: rows } };
+                        } else if (action === 'exportProkerToExcel' || action === 'exportProkerToPDF') {
+                            const deptMap = {};
+                            (MOCK_DB.departemen || []).forEach(d => { deptMap[d.id_departemen] = d.nama_departemen; });
+                            const logsByProker = {};
+                            (MOCK_DB.realisasiLog || []).forEach(l => {
+                                const pid = String(l.id_proker);
+                                if (!logsByProker[pid]) logsByProker[pid] = [];
+                                logsByProker[pid].push(l);
+                            });
+                            const isExcel = action === 'exportProkerToExcel';
+                            const headers = isExcel ? [
+                                "ID Proker", "Departemen", "Nama Program Kerja", "Kategori Target",
+                                "Nilai Dasar", "Penalti Waktu", "Nilai Akhir", "Status Ketepatan", "Hari Terlambat",
+                                "Target Angka", "Satuan Target",
+                                "Realisasi Angka", "% Capaian",
+                                "Anggaran Rencana (Rp)", "Anggaran Realisasi (Rp)", "Serapan (%)",
+                                "Status", "Tanggal Mulai", "Tanggal Selesai", "Mode Jadwal",
+                                "File LPJ", "Terakhir Diperbarui"
+                            ] : [
+                                "ID", "Departemen", "Program", "Kategori",
+                                "Nilai Dasar", "Penalti", "Nilai Akhir", "Status Ketepatan", "Hari Terlambat",
+                                "Target", "Realisasi", "Anggaran R/A", "Status"
+                            ];
+                            const rows = (MOCK_DB.proker || []).filter(p => String(p.is_deleted || 'false') !== 'true').map(p => {
+                                const pLogs = logsByProker[String(p.id_proker)] || [];
+                                const skor = hitungSkorProker(p, pLogs);
+                                const target = parseFloat(p.target_angka || 0) || 0;
+                                const real = parseFloat(p.realisasi_angka || 0) || 0;
+                                const capaian = target > 0 ? Math.round((real / target) * 100) : 0;
+                                const renc = parseFloat(p.anggaran_rencana || 0) || 0;
+                                const realAngg = parseFloat(p.anggaran_realisasi || 0) || 0;
+                                const serapan = renc > 0 ? Math.round((realAngg / renc) * 100) : 0;
+                                if (isExcel) {
+                                    return [
+                                        p.id_proker, deptMap[p.id_departemen] || p.id_departemen, p.nama_program, p.kategori_target || 'Umum',
+                                        skor.nilai_dasar, skor.penalti_waktu, skor.nilai_akhir, skor.status_ketepatan, skor.hari_terlambat,
+                                        target, p.satuan_target || '', real, capaian + '%', renc, realAngg, serapan + '%',
+                                        p.status_proker || '', p.tanggal_mulai || '', p.tanggal_selesai || '', p.mode_jadwal || 'rentang',
+                                        p.file_lpj || '', p.updated_at || ''
+                                    ];
+                                } else {
+                                    return [
+                                        p.id_proker, deptMap[p.id_departemen] || p.id_departemen, p.nama_program, p.kategori_target || 'Umum',
+                                        skor.nilai_dasar, skor.penalti_waktu, skor.nilai_akhir, skor.status_ketepatan, skor.hari_terlambat,
+                                        target + ' ' + (p.satuan_target || ''), real, renc + ' / ' + realAngg, p.status_proker || ''
+                                    ];
+                                }
+                            });
+                            res = { success: true, data: { title: 'Laporan Proker (mock)', filename: 'Proker_mock', sheetName: 'Proker', orientation: 'landscape', headers: headers, rows: rows } };
+                        } else if (action === 'exportEvaluasiToExcel' || action === 'exportEvaluasiToPDF') {
+                            const deptMap = {};
+                            (MOCK_DB.departemen || []).forEach(d => { deptMap[d.id_departemen] = d.nama_departemen; });
+                            const isExcel = action === 'exportEvaluasiToExcel';
+                            const headers = isExcel ? [
+                                "ID Evaluasi", "Departemen", "Periode", "Nilai Soliditas (0-10)", "Nilai Kolaborasi (0-10)", "Rata-rata Nilai", "Catatan Pimpinan", "Terakhir Diperbarui"
+                            ] : [
+                                "ID", "Departemen", "Periode", "Soliditas", "Kolaborasi", "Catatan"
+                            ];
+                            const rows = (MOCK_DB.evaluasi || []).map(x => {
+                                const sol = parseFloat(x.nilai_soliditas || 0) || 0;
+                                const kol = parseFloat(x.nilai_kolaborasi || 0) || 0;
+                                const avg = Math.round(((sol + kol) / 2) * 10) / 10;
+                                return isExcel ? [
+                                    x.id_evaluasi, deptMap[x.id_departemen] || x.id_departemen, x.periode, sol, kol, avg, x.catatan_pimpinan || '', x.updated_at || ''
+                                ] : [
+                                    x.id_evaluasi, deptMap[x.id_departemen] || x.id_departemen, x.periode, sol, kol, x.catatan_pimpinan || ''
+                                ];
+                            });
+                            res = { success: true, data: { title: 'Laporan Evaluasi (mock)', filename: 'Evaluasi_mock', sheetName: 'Evaluasi', orientation: 'landscape', headers: headers, rows: rows } };
                         } else if (action === 'deleteDepartemen') {
                             const idx = MOCK_DB.departemen.findIndex(x => x.id_departemen === payload.id_departemen);
                             if (idx > -1) {
@@ -2922,12 +3050,19 @@
                                     prk.status_proker = 'Berjalan';
                                 }
                                 prk.updated_at = new Date().toISOString().replace('T', ' ').slice(0, 19);
+                                const skor = hitungSkorProker(prk, approved);
+                                Object.assign(prk, skor);
                                 return {
                                     id_proker: prk.id_proker,
                                     realisasi_angka: prk.realisasi_angka,
                                     anggaran_realisasi: prk.anggaran_realisasi,
                                     status_proker: prk.status_proker,
-                                    updated_at: prk.updated_at
+                                    updated_at: prk.updated_at,
+                                    nilai_dasar: skor.nilai_dasar,
+                                    penalti_waktu: skor.penalti_waktu,
+                                    nilai_akhir: skor.nilai_akhir,
+                                    hari_terlambat: skor.hari_terlambat,
+                                    status_ketepatan: skor.status_ketepatan
                                 };
                             };
 
@@ -3035,7 +3170,7 @@
                 const mm = String(d.getMonth() + 1).padStart(2, '0');
                 const dd = String(d.getDate()).padStart(2, '0');
                 const yyyy = d.getFullYear();
-                let hasil = `${mm}/${dd}/${yyyy}`;
+                let hasil = `${dd}/${mm}/${yyyy}`;
                 if (withTime) {
                     const hh = String(d.getHours()).padStart(2, '0');
                     const min = String(d.getMinutes()).padStart(2, '0');
@@ -3085,14 +3220,431 @@
                 if (!val) return null;
                 if (val instanceof Date) return isNaN(val.getTime()) ? null : val;
                 const s = String(val).trim();
-                const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+                const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
                 if (m) {
                     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+                    return isNaN(d.getTime()) ? null : d;
+                }
+                const mDmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+                if (mDmy) {
+                    const d = new Date(Number(mDmy[3]), Number(mDmy[2]) - 1, Number(mDmy[1]));
                     return isNaN(d.getTime()) ? null : d;
                 }
                 const d2 = new Date(s);
                 return isNaN(d2.getTime()) ? null : d2;
             };
+
+            // ==========================================
+            // KONSTANTA & ATURAN PENALTI KETERLAMBATAN
+            // ==========================================
+            const INCLUDE_UNFINISHED = true;
+            const GRACE_DAYS = 0; // Toleransi keterlambatan 0 hari: terlambat 1 hari langsung masuk penalti 5 poin
+            const PENALTY_TIERS = [
+                { min: 1, max: 7, penalty: 5 },
+                { min: 8, max: 30, penalty: 10 },
+                { min: 31, max: 60, penalty: 20 },
+                { min: 61, max: Infinity, penalty: 30 }
+            ];
+
+            function hitungPenaltiTier(days) {
+                if (days <= 0) return 0;
+                for (let i = 0; i < PENALTY_TIERS.length; i++) {
+                    const tier = PENALTY_TIERS[i];
+                    if (days >= tier.min && days <= tier.max) {
+                        return tier.penalty;
+                    }
+                }
+                return 0;
+            }
+
+            // Pure function perhitungan skor proker (identik dengan helpers.php)
+            function hitungSkorProker(proker, logs, today = new Date()) {
+                if (!proker) {
+                    return {
+                        nilai_dasar: 0,
+                        penalti_waktu: 0,
+                        nilai_akhir: 0,
+                        hari_terlambat: 0,
+                        status_ketepatan: 'Jadwal belum diatur'
+                    };
+                }
+
+                const targetAngka = parseFloat(proker.target_angka || 0) || 0;
+                const realisasiAngka = parseFloat(proker.realisasi_angka || 0) || 0;
+
+                let nilaiDasar = 0;
+                if (targetAngka > 0) {
+                    nilaiDasar = Math.min(100, (realisasiAngka / targetAngka) * 100);
+                }
+
+                const todayDate = (today instanceof Date && !isNaN(today.getTime()))
+                    ? today
+                    : (typeof today === 'string' && parseLocalDate(today))
+                        ? parseLocalDate(today)
+                        : new Date();
+                const todayNorm = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
+
+                // Hanya log Disetujui yang dihitung
+                const approvedLogs = [];
+                if (Array.isArray(logs)) {
+                    logs.forEach(l => {
+                        if (l && l.status_approval === 'Disetujui') {
+                            const d = parseLocalDate(l.tanggal_iso || l.tanggal_realisasi);
+                            if (d) {
+                                const normD = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                                approvedLogs.push(Object.assign({}, l, {
+                                    _date: normD,
+                                    jumlah_realisasi: parseFloat(l.jumlah_realisasi || 0) || 0
+                                }));
+                            }
+                        }
+                    });
+                    approvedLogs.sort((a, b) => a._date.getTime() - b._date.getTime());
+                }
+
+                const mode = proker.mode_jadwal || 'rentang';
+                let penaltiWaktu = 0;
+                let hariTerlambat = 0;
+                let statusKetepatan = 'Belum jatuh tempo';
+
+                if (mode === 'rentang') {
+                    const deadline = parseLocalDate(proker.tanggal_selesai || proker.tanggal_mulai);
+                    if (!deadline) {
+                        statusKetepatan = 'Jadwal belum diatur';
+                        penaltiWaktu = 0;
+                        hariTerlambat = 0;
+                    } else {
+                        const deadlineNorm = new Date(deadline.getFullYear(), deadline.getMonth(), deadline.getDate());
+
+                        // Tanggal aktual selesai: tanggal log Disetujui saat akumulasi mencapai target_angka
+                        let accum = 0;
+                        let reachedDate = null;
+                        if (targetAngka > 0) {
+                            for (let i = 0; i < approvedLogs.length; i++) {
+                                accum += approvedLogs[i].jumlah_realisasi;
+                                if (accum >= targetAngka) {
+                                    reachedDate = approvedLogs[i]._date;
+                                    break;
+                                }
+                            }
+                        }
+
+                        // Jika proker sudah selesai/Disetujui namun target belum 100%, gunakan tanggal log approved terakhir
+                        const pStatus = proker.status_proker || '';
+                        if (!reachedDate && (pStatus === 'Disetujui' || pStatus === 'Selesai') && approvedLogs.length > 0) {
+                            reachedDate = approvedLogs[approvedLogs.length - 1]._date;
+                        }
+
+                        if (reachedDate) {
+                            const diffDays = Math.floor((reachedDate.getTime() - deadlineNorm.getTime()) / 86400000);
+                            if (diffDays <= 0) {
+                                hariTerlambat = 0;
+                                penaltiWaktu = 0;
+                                statusKetepatan = 'Tepat Waktu';
+                            } else {
+                                hariTerlambat = diffDays;
+                                const afterGrace = Math.max(0, hariTerlambat - GRACE_DAYS);
+                                penaltiWaktu = hitungPenaltiTier(afterGrace);
+                                statusKetepatan = penaltiWaktu > 0 ? 'Terlambat' : 'Tepat Waktu';
+                            }
+                        } else {
+                            if (todayNorm > deadlineNorm) {
+                                const diffDays = Math.floor((todayNorm.getTime() - deadlineNorm.getTime()) / 86400000);
+                                hariTerlambat = diffDays;
+                                const afterGrace = Math.max(0, hariTerlambat - GRACE_DAYS);
+                                penaltiWaktu = hitungPenaltiTier(afterGrace);
+                                statusKetepatan = 'Terlambat - belum selesai';
+                            } else {
+                                hariTerlambat = 0;
+                                penaltiWaktu = 0;
+                                statusKetepatan = 'Belum jatuh tempo';
+                            }
+                        }
+                    }
+                } else {
+                    // mode per_kali
+                    let jadwalRaw = proker.jadwal_rencana || [];
+                    if (typeof jadwalRaw === 'string') {
+                        try { jadwalRaw = JSON.parse(jadwalRaw); } catch (e) { jadwalRaw = []; }
+                    }
+                    const jadwalArr = [];
+                    if (Array.isArray(jadwalRaw)) {
+                        jadwalRaw.forEach(t => {
+                            const d = parseLocalDate(t);
+                            if (d) {
+                                jadwalArr.push(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+                            }
+                        });
+                        jadwalArr.sort((a, b) => a.getTime() - b.getTime());
+                    }
+
+                    if (jadwalArr.length === 0) {
+                        statusKetepatan = 'Jadwal belum diatur';
+                        penaltiWaktu = 0;
+                        hariTerlambat = 0;
+                    } else {
+                        let totalPenalty = 0;
+                        let maxTerlambat = 0;
+                        let hasOverdueUnfinished = false;
+                        let hasLateFinished = false;
+                        let allFinished = true;
+
+                        jadwalArr.forEach((tglJadwal, k) => {
+                            const logK = approvedLogs[k];
+                            if (logK) {
+                                const diffDays = Math.floor((logK._date.getTime() - tglJadwal.getTime()) / 86400000);
+                                if (diffDays > 0) {
+                                    maxTerlambat = Math.max(maxTerlambat, diffDays);
+                                    const afterGrace = Math.max(0, diffDays - GRACE_DAYS);
+                                    const p = hitungPenaltiTier(afterGrace);
+                                    totalPenalty += p;
+                                    if (p > 0 || diffDays > 0) hasLateFinished = true;
+                                }
+                            } else {
+                                allFinished = false;
+                                if (todayNorm > tglJadwal) {
+                                    hasOverdueUnfinished = true;
+                                    const diffDays = Math.floor((todayNorm.getTime() - tglJadwal.getTime()) / 86400000);
+                                    maxTerlambat = Math.max(maxTerlambat, diffDays);
+                                    const afterGrace = Math.max(0, diffDays - GRACE_DAYS);
+                                    totalPenalty += hitungPenaltiTier(afterGrace);
+                                }
+                            }
+                        });
+
+                        hariTerlambat = maxTerlambat;
+                        penaltiWaktu = Math.round((totalPenalty / jadwalArr.length) * 10) / 10;
+
+                        if (hasOverdueUnfinished) {
+                            statusKetepatan = 'Terlambat - belum selesai';
+                        } else if (hasLateFinished) {
+                            statusKetepatan = 'Terlambat';
+                        } else if (allFinished) {
+                            statusKetepatan = 'Tepat Waktu';
+                        } else {
+                            statusKetepatan = 'Belum jatuh tempo';
+                        }
+                    }
+                }
+
+                const nilaiAkhir = Math.max(0, Math.min(100, Math.round((nilaiDasar - penaltiWaktu) * 10) / 10));
+
+                return {
+                    nilai_dasar: Math.round(nilaiDasar * 10) / 10,
+                    penalti_waktu: Math.round(penaltiWaktu * 10) / 10,
+                    nilai_akhir: nilaiAkhir,
+                    hari_terlambat: hariTerlambat,
+                    status_ketepatan: statusKetepatan
+                };
+            }
+
+            function getStatusKetepatanBadge(status) {
+                switch (status) {
+                    case 'Tepat Waktu':
+                        return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-200 text-emerald-700 bg-emerald-50"><i class="fa-solid fa-check text-[8px]"></i> Tepat Waktu</span>';
+                    case 'Terlambat':
+                        return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border border-rose-200 text-rose-700 bg-rose-50"><i class="fa-solid fa-clock-rotate-left text-[8px]"></i> Terlambat</span>';
+                    case 'Terlambat - belum selesai':
+                        return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border border-amber-300 text-amber-800 bg-amber-50"><i class="fa-solid fa-triangle-exclamation text-[8px]"></i> Terlambat (Proses)</span>';
+                    case 'Belum jatuh tempo':
+                        return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border border-gray-200 text-gray-600 bg-gray-50"><i class="fa-regular fa-clock text-[8px]"></i> Belum Jatuh Tempo</span>';
+                    case 'Jadwal belum diatur':
+                        return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border border-gray-200 text-gray-500 bg-gray-50"><i class="fa-solid fa-calendar-xmark text-[8px]"></i> Jadwal Belum Diatur</span>';
+                    default:
+                        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border border-gray-200 text-gray-600 bg-gray-50">${escapeHTML(status || '-')}</span>`;
+                }
+            }
+
+            window.showAturanPenaltiModal = function () {
+                Swal.fire({
+                    title: '<div class="text-base font-bold text-wahdah-900 flex items-center justify-center gap-2"><i class="fa-solid fa-circle-info text-wahdah-600"></i> Aturan Penalti Keterlambatan</div>',
+                    html: `
+                        <div class="text-left text-xs space-y-3 pt-2">
+                            <p class="text-gray-600">Proker yang selesai tepat waktu memiliki nilai kinerja lebih tinggi. Nilai akhir dihitung dengan rumus:</p>
+                            <div class="p-2.5 bg-wahdah-50 border border-wahdah-200 rounded-xl text-center font-bold text-wahdah-900">
+                                Nilai Akhir = MAX(0, Nilai Dasar - Penalti Waktu)
+                            </div>
+                            <div class="space-y-1">
+                                <p><span class="font-semibold text-gray-800">Toleransi (Grace Period):</span> ${GRACE_DAYS} hari (terlambat 1 hari langsung dikenakan penalti).</p>
+                                <p><span class="font-semibold text-gray-800">Tingkat Penalti Berdasarkan Hari Terlambat:</span></p>
+                            </div>
+                            <div class="overflow-hidden rounded-xl border border-gray-200">
+                                <table class="w-full text-xs">
+                                    <thead class="bg-wahdah-50 text-wahdah-800 font-bold border-b border-gray-200">
+                                        <tr>
+                                            <th class="p-2 text-left">Keterlambatan</th>
+                                            <th class="p-2 text-center">Penalti</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-100 text-gray-700">
+                                        <tr><td class="p-2">&le; 0 hari (tepat waktu)</td><td class="p-2 text-center font-bold text-emerald-600">0 poin</td></tr>
+                                        <tr><td class="p-2">1 - 7 hari</td><td class="p-2 text-center font-bold text-amber-600">5 poin</td></tr>
+                                        <tr><td class="p-2">8 - 30 hari</td><td class="p-2 text-center font-bold text-orange-600">10 poin</td></tr>
+                                        <tr><td class="p-2">31 - 60 hari</td><td class="p-2 text-center font-bold text-rose-600">20 poin</td></tr>
+                                        <tr><td class="p-2">&gt; 60 hari</td><td class="p-2 text-center font-bold text-red-700">30 poin (maks)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-[11px] text-gray-500 italic">* Nilai dasar = MIN(100, realisasi / target &times; 100). Capaian Target Umum &amp; Primer dihitung dari rata-rata Nilai Akhir seluruh proker pada kategori masing-masing.</p>
+                        </div>
+                    `,
+                    confirmButtonText: 'Tutup',
+                    confirmButtonColor: '#145c46'
+                });
+            };
+
+            // Single source of truth untuk capaian Umum & Primer per departemen dan organisasi
+            function hitungKetercapaianDepartemen(prokerList, logsByProker, depts, filterYear) {
+                const list = prokerList || appState.proker || [];
+                const logsMap = logsByProker || {};
+                const deptList = depts || appState.departemen || [];
+
+                if (!logsByProker) {
+                    (appState.realisasiLog || []).forEach(l => {
+                        if (l && l.id_proker) {
+                            const pid = String(l.id_proker);
+                            if (!logsMap[pid]) logsMap[pid] = [];
+                            logsMap[pid].push(l);
+                        }
+                    });
+                }
+
+                const deptMap = {};
+                deptList.forEach(d => {
+                    deptMap[d.id_departemen] = {
+                        id_departemen: d.id_departemen,
+                        nama_departemen: d.nama_departemen,
+                        target_umum: 0,
+                        target_primer: 0,
+                        realisasi_umum: 0,
+                        realisasi_primer: 0,
+                        scores_umum: [],
+                        scores_primer: [],
+                        base_scores_umum: [],
+                        base_scores_primer: [],
+                        count_umum: 0,
+                        count_primer: 0
+                    };
+                });
+
+                list.forEach(p => {
+                    if (String(p.is_deleted || 'false') === 'true') return;
+                    if (filterYear) {
+                        const dateStr = p.tanggal_mulai || p.tanggal_selesai || p.updated_at || '';
+                        if (dateStr) {
+                            const y = new Date(dateStr).getFullYear();
+                            if (!isNaN(y) && String(y) !== String(filterYear)) return;
+                        }
+                    }
+
+                    if (!INCLUDE_UNFINISHED && p.status_proker !== 'Disetujui') {
+                        return;
+                    }
+
+                    const dept = deptMap[p.id_departemen];
+                    if (!dept) return;
+
+                    const pLogs = logsMap[String(p.id_proker)] || [];
+                    let skor;
+                    if (pLogs && pLogs.length > 0) {
+                        skor = hitungSkorProker(p, pLogs);
+                    } else if (p.nilai_akhir !== undefined && p.nilai_dasar !== undefined) {
+                        skor = {
+                            nilai_dasar: Number(p.nilai_dasar) || 0,
+                            penalti_waktu: Number(p.penalti_waktu) || 0,
+                            nilai_akhir: Number(p.nilai_akhir) || 0,
+                            hari_terlambat: Number(p.hari_terlambat) || 0,
+                            status_ketepatan: p.status_ketepatan || 'Tepat Waktu'
+                        };
+                    } else {
+                        skor = hitungSkorProker(p, pLogs);
+                    }
+
+                    const kat = (p.kategori_target === 'Primer') ? 'Primer' : 'Umum';
+                    const tgt = parseFloat(p.target_angka || 0) || 0;
+                    const real = parseFloat(p.realisasi_angka || 0) || 0;
+
+                    if (kat === 'Primer') {
+                        dept.target_primer += tgt;
+                        dept.realisasi_primer += real;
+                        dept.scores_primer.push(skor.nilai_akhir);
+                        dept.base_scores_primer.push(skor.nilai_dasar);
+                        dept.count_primer++;
+                    } else {
+                        dept.target_umum += tgt;
+                        dept.realisasi_umum += real;
+                        dept.scores_umum.push(skor.nilai_akhir);
+                        dept.base_scores_umum.push(skor.nilai_dasar);
+                        dept.count_umum++;
+                    }
+                });
+
+                let sumCapaianUmum = 0, countDeptUmum = 0;
+                let sumCapaianPrimer = 0, countDeptPrimer = 0;
+                let sumBaseUmum = 0, countDeptBaseUmum = 0;
+                let sumBasePrimer = 0, countDeptBasePrimer = 0;
+
+                const perDepartemen = deptList.map(d => {
+                    const item = deptMap[d.id_departemen];
+                    let capaianUmum = null;
+                    let baseUmum = null;
+                    if (item.count_umum > 0) {
+                        const sumSkor = item.scores_umum.reduce((a, b) => a + b, 0);
+                        capaianUmum = Math.round((sumSkor / item.count_umum) * 10) / 10;
+                        sumCapaianUmum += Math.min(100, capaianUmum);
+                        countDeptUmum++;
+
+                        const sumBase = item.base_scores_umum.reduce((a, b) => a + b, 0);
+                        baseUmum = Math.round((sumBase / item.count_umum) * 10) / 10;
+                        sumBaseUmum += Math.min(100, baseUmum);
+                        countDeptBaseUmum++;
+                    }
+
+                    let capaianPrimer = null;
+                    let basePrimer = null;
+                    if (item.count_primer > 0) {
+                        const sumSkor = item.scores_primer.reduce((a, b) => a + b, 0);
+                        capaianPrimer = Math.round((sumSkor / item.count_primer) * 10) / 10;
+                        sumCapaianPrimer += Math.min(100, capaianPrimer);
+                        countDeptPrimer++;
+
+                        const sumBase = item.base_scores_primer.reduce((a, b) => a + b, 0);
+                        basePrimer = Math.round((sumBase / item.count_primer) * 10) / 10;
+                        sumBasePrimer += Math.min(100, basePrimer);
+                        countDeptBasePrimer++;
+                    }
+
+                    return {
+                        id_departemen: d.id_departemen,
+                        nama_departemen: d.nama_departemen,
+                        target_umum: item.count_umum > 0 ? item.target_umum : null,
+                        target_primer: item.count_primer > 0 ? item.target_primer : null,
+                        realisasi_umum: item.realisasi_umum,
+                        realisasi_primer: item.realisasi_primer,
+                        nilai_dasar_umum: baseUmum,
+                        nilai_dasar_primer: basePrimer,
+                        capaian_umum: capaianUmum,
+                        capaian_primer: capaianPrimer,
+                        jumlah_proker_umum: item.count_umum,
+                        jumlah_proker_primer: item.count_primer
+                    };
+                });
+
+                const rataCapaianUmum = countDeptUmum > 0 ? Math.round((sumCapaianUmum / countDeptUmum) * 10) / 10 : null;
+                const rataCapaianPrimer = countDeptPrimer > 0 ? Math.round((sumCapaianPrimer / countDeptPrimer) * 10) / 10 : null;
+                const rataBaseUmum = countDeptBaseUmum > 0 ? Math.round((sumBaseUmum / countDeptBaseUmum) * 10) / 10 : null;
+                const rataBasePrimer = countDeptBasePrimer > 0 ? Math.round((sumBasePrimer / countDeptBasePrimer) * 10) / 10 : null;
+
+                return {
+                    per_departemen: perDepartemen,
+                    rata_capaian_umum: rataCapaianUmum,
+                    rata_capaian_primer: rataCapaianPrimer,
+                    rata_dasar_umum: rataBaseUmum,
+                    rata_dasar_primer: rataBasePrimer,
+                    count_dept_umum: countDeptUmum,
+                    count_dept_primer: countDeptPrimer
+                };
+            }
 
             // Menampilkan error dari API. Dialog "Sesi Berakhir" sudah ditampilkan
             // oleh handleSessionExpired(), jadi jangan munculkan dialog kedua.
@@ -3561,9 +4113,29 @@
                 const cachedData = !forceFresh ? AppCache.get(user.role, user.id_user) : null;
                 let renderedFromCache = false;
 
+                const ensureProkerScores = () => {
+                    if (Array.isArray(appState.proker)) {
+                        const logsMap = {};
+                        (appState.realisasiLog || []).forEach(l => {
+                            if (l && l.id_proker) {
+                                const pid = String(l.id_proker);
+                                if (!logsMap[pid]) logsMap[pid] = [];
+                                logsMap[pid].push(l);
+                            }
+                        });
+                        appState.proker.forEach(p => {
+                            if (p.nilai_akhir === undefined) {
+                                const skor = hitungSkorProker(p, logsMap[String(p.id_proker)] || []);
+                                Object.assign(p, skor);
+                            }
+                        });
+                    }
+                };
+
                 if (cachedData && cachedData.departemen && cachedData.departemen.length > 0) {
                     appState = Object.assign(appState, cachedData);
                     appState._deptMap = null;
+                    ensureProkerScores();
                     populateDeptSelects();
                     renderActiveViews(user, defaultView);
                     buildNotifications(user);
@@ -3584,6 +4156,7 @@
                     if (res.success && res.data) {
                         appState = Object.assign(appState, res.data);
                         appState._deptMap = null;
+                        ensureProkerScores();
                         AppCache.set(user.role, user.id_user, res.data);
 
                         populateDeptSelects();
@@ -3786,6 +4359,23 @@
                     return isNaN(y) || String(y) === String(filterYear);
                 });
 
+                // Index logs by id_proker
+                const logsByProker = {};
+                (appState.realisasiLog || []).forEach(r => {
+                    if (r && r.id_proker) {
+                        const pid = String(r.id_proker);
+                        if (!logsByProker[pid]) logsByProker[pid] = [];
+                        logsByProker[pid].push(r);
+                    }
+                });
+
+                // Hitung ketercapaian Umum & Primer per departemen dengan aturan baru (rata-rata nilai akhir proker)
+                const ketResult = hitungKetercapaianDepartemen(prokerList, logsByProker, appState.departemen, filterYear);
+                const deptKetMap = {};
+                (ketResult.per_departemen || []).forEach(dk => {
+                    deptKetMap[dk.id_departemen] = dk;
+                });
+
                 prokerList.forEach(p => {
                     totalAnggaranRencana += Number(p.anggaran_rencana || 0);
                     totalAnggaranRealisasi += Number(p.anggaran_realisasi || 0);
@@ -3816,8 +4406,6 @@
                 });
 
                 let totalPersenAll = 0, countWithProker = 0;
-                let sumTargetUmum = 0, countTargetUmum = 0;
-                let sumTargetPrimer = 0, countTargetPrimer = 0;
                 let chartLabels = [], chartData = [];
                 let targetUmumChartData = [], targetPrimerChartData = [];
                 let tableHtml = '';
@@ -3830,6 +4418,7 @@
 
                 sortedDeptKeys.forEach(id => {
                     const ds = deptStats[id];
+                    const dk = deptKetMap[id] || {};
                     let avg = ds.count > 0 ? Math.round(ds.sumPersen / ds.count) : 0;
                     if (ds.count > 0) {
                         totalPersenAll += avg;
@@ -3839,32 +4428,26 @@
                     chartLabels.push(ds.nama);
                     chartData.push(avg);
 
-                    // Perhitungan Ketercapaian Target Umum & Primer
-                    let capaianUmum = null;
+                    // Ketercapaian Target Umum & Primer: rata-rata nilai akhir proker kategori tsb
+                    const capaianUmum = dk.capaian_umum !== undefined ? dk.capaian_umum : null;
+                    const baseUmum = dk.nilai_dasar_umum !== undefined ? dk.nilai_dasar_umum : null;
                     let badgeUmum = '<span class="text-gray-400 font-semibold text-xs">-</span>';
                     let tuDisplay = ds.target_umum > 0 ? `${ds.target_umum} / ${ds.realisasi_umum}` : (ds.realisasi_umum > 0 ? `- / ${ds.realisasi_umum}` : '-');
 
-                    if (ds.target_umum > 0) {
-                        capaianUmum = Math.round((ds.realisasi_umum / ds.target_umum) * 100 * 10) / 10;
-                        // Nilai ditampilkan apa adanya (bisa >100%), namun dibatasi maks 100% saat rata-rata
-                        sumTargetUmum += Math.min(100, capaianUmum);
-                        countTargetUmum++;
-                        badgeUmum = `<span class="px-2.5 py-1 border rounded-full text-xs font-bold inline-flex items-center gap-1 ${getTrafficLightClasses(capaianUmum)}">${capaianUmum}%</span>`;
+                    if (capaianUmum !== null) {
+                        badgeUmum = `<span class="px-2.5 py-1 border rounded-full text-xs font-bold inline-flex items-center gap-1 ${getTrafficLightClasses(capaianUmum)}" title="Rata-rata nilai proker. Sebelum penalti: ${baseUmum !== null ? baseUmum + '%' : '-'}">${capaianUmum}%</span>`;
                         targetUmumChartData.push(capaianUmum);
                     } else {
                         targetUmumChartData.push(null);
                     }
 
-                    let capaianPrimer = null;
+                    const capaianPrimer = dk.capaian_primer !== undefined ? dk.capaian_primer : null;
+                    const basePrimer = dk.nilai_dasar_primer !== undefined ? dk.nilai_dasar_primer : null;
                     let badgePrimer = '<span class="text-gray-400 font-semibold text-xs">-</span>';
                     let tpDisplay = ds.target_primer > 0 ? `${ds.target_primer} / ${ds.realisasi_primer}` : (ds.realisasi_primer > 0 ? `- / ${ds.realisasi_primer}` : '-');
 
-                    if (ds.target_primer > 0) {
-                        capaianPrimer = Math.round((ds.realisasi_primer / ds.target_primer) * 100 * 10) / 10;
-                        // Nilai ditampilkan apa adanya (bisa >100%), namun dibatasi maks 100% saat rata-rata
-                        sumTargetPrimer += Math.min(100, capaianPrimer);
-                        countTargetPrimer++;
-                        badgePrimer = `<span class="px-2.5 py-1 border rounded-full text-xs font-bold inline-flex items-center gap-1 ${getTrafficLightClasses(capaianPrimer)}">${capaianPrimer}%</span>`;
+                    if (capaianPrimer !== null) {
+                        badgePrimer = `<span class="px-2.5 py-1 border rounded-full text-xs font-bold inline-flex items-center gap-1 ${getTrafficLightClasses(capaianPrimer)}" title="Rata-rata nilai proker. Sebelum penalti: ${basePrimer !== null ? basePrimer + '%' : '-'}">${capaianPrimer}%</span>`;
                         targetPrimerChartData.push(capaianPrimer);
                     } else {
                         targetPrimerChartData.push(null);
@@ -3904,31 +4487,43 @@
                 document.getElementById('dashSerapanAnggaran').textContent = serapan;
 
                 // Update Target Umum Stat Card
-                if (countTargetUmum > 0) {
-                    const avgUmum = Math.round((sumTargetUmum / countTargetUmum) * 10) / 10;
-                    document.getElementById('dashCapaianUmum').textContent = avgUmum;
+                if (ketResult.rata_capaian_umum !== null) {
+                    document.getElementById('dashCapaianUmum').textContent = ketResult.rata_capaian_umum;
                     document.getElementById('dashCapaianUmumPct')?.classList.remove('d-none');
-                    if (document.getElementById('dashCapaianUmumBar')) document.getElementById('dashCapaianUmumBar').style.width = Math.min(100, Math.max(0, avgUmum)) + '%';
-                    if (document.getElementById('dashCapaianUmumDeptCount')) document.getElementById('dashCapaianUmumDeptCount').textContent = `dari ${countTargetUmum} departemen`;
+                    if (document.getElementById('dashCapaianUmumBar')) document.getElementById('dashCapaianUmumBar').style.width = Math.min(100, Math.max(0, ketResult.rata_capaian_umum)) + '%';
+                    if (document.getElementById('dashCapaianUmumDeptCount')) document.getElementById('dashCapaianUmumDeptCount').textContent = `dari ${ketResult.count_dept_umum} departemen`;
+                    const baseEl = document.getElementById('dashCapaianUmumBase');
+                    if (baseEl) {
+                        baseEl.textContent = `rata-rata sebelum penalti: ${ketResult.rata_dasar_umum !== null ? ketResult.rata_dasar_umum : '-'}%`;
+                        baseEl.classList.remove('d-none');
+                    }
                 } else {
                     document.getElementById('dashCapaianUmum').textContent = '-';
                     document.getElementById('dashCapaianUmumPct')?.classList.add('d-none');
                     if (document.getElementById('dashCapaianUmumBar')) document.getElementById('dashCapaianUmumBar').style.width = '0%';
                     if (document.getElementById('dashCapaianUmumDeptCount')) document.getElementById('dashCapaianUmumDeptCount').textContent = 'belum ada target';
+                    const baseEl = document.getElementById('dashCapaianUmumBase');
+                    if (baseEl) baseEl.classList.add('d-none');
                 }
 
                 // Update Target Primer Stat Card
-                if (countTargetPrimer > 0) {
-                    const avgPrimer = Math.round((sumTargetPrimer / countTargetPrimer) * 10) / 10;
-                    document.getElementById('dashCapaianPrimer').textContent = avgPrimer;
+                if (ketResult.rata_capaian_primer !== null) {
+                    document.getElementById('dashCapaianPrimer').textContent = ketResult.rata_capaian_primer;
                     document.getElementById('dashCapaianPrimerPct')?.classList.remove('d-none');
-                    if (document.getElementById('dashCapaianPrimerBar')) document.getElementById('dashCapaianPrimerBar').style.width = Math.min(100, Math.max(0, avgPrimer)) + '%';
-                    if (document.getElementById('dashCapaianPrimerDeptCount')) document.getElementById('dashCapaianPrimerDeptCount').textContent = `dari ${countTargetPrimer} departemen`;
+                    if (document.getElementById('dashCapaianPrimerBar')) document.getElementById('dashCapaianPrimerBar').style.width = Math.min(100, Math.max(0, ketResult.rata_capaian_primer)) + '%';
+                    if (document.getElementById('dashCapaianPrimerDeptCount')) document.getElementById('dashCapaianPrimerDeptCount').textContent = `dari ${ketResult.count_dept_primer} departemen`;
+                    const baseEl = document.getElementById('dashCapaianPrimerBase');
+                    if (baseEl) {
+                        baseEl.textContent = `rata-rata sebelum penalti: ${ketResult.rata_dasar_primer !== null ? ketResult.rata_dasar_primer : '-'}%`;
+                        baseEl.classList.remove('d-none');
+                    }
                 } else {
                     document.getElementById('dashCapaianPrimer').textContent = '-';
                     document.getElementById('dashCapaianPrimerPct')?.classList.add('d-none');
                     if (document.getElementById('dashCapaianPrimerBar')) document.getElementById('dashCapaianPrimerBar').style.width = '0%';
                     if (document.getElementById('dashCapaianPrimerDeptCount')) document.getElementById('dashCapaianPrimerDeptCount').textContent = 'belum ada target';
+                    const baseEl = document.getElementById('dashCapaianPrimerBase');
+                    if (baseEl) baseEl.classList.add('d-none');
                 }
 
                 // Render Charts via Dynamic Chart.js Loader
@@ -4215,6 +4810,7 @@
                     const isProkerPending = p.status_proker === 'Menunggu Persetujuan';
 
                     let persen = calculatePersen(p.realisasi_angka, p.target_angka);
+                    let skor = hitungSkorProker(p, logs);
                     let statusBadge = getStatusBadgeClasses(p.status_proker);
 
                     let catatanHtml = (p.status_proker === 'Ditolak' && p.catatan_admin)
@@ -4223,19 +4819,33 @@
 
                     var laporanCount = logs.length;
                     var laporanBadge = '';
-                    if (laporanCount > 0) {
-                        laporanBadge = `<span onclick="openLaporanRealisasiModal('${escapeHTML(p.id_proker)}', 'admin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-sky-200 text-sky-700 bg-sky-50 cursor-pointer hover:bg-sky-100 hover:shadow-xs transition-all" title="Klik untuk tinjau riwayat laporan"><i class="fa-solid fa-clipboard-list"></i> ${laporanCount} Laporan LPJ</span>`;
-                    } else if (p.file_lpj) {
-                        laporanBadge = `<a href="${escapeHTML(formatLpjViewUrl(p.file_lpj))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-emerald-200 text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition-colors" title="Buka Berkas LPJ"><i class="fa-solid fa-paperclip"></i> Berkas LPJ</a>`;
-                    } else {
-                        laporanBadge = `<span onclick="openLaporanRealisasiModal('${escapeHTML(p.id_proker)}', 'admin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-gray-200 text-gray-500 bg-gray-50 cursor-pointer hover:bg-gray-100 transition-colors" title="Klik untuk lihat detail"><i class="fa-regular fa-clock"></i> Belum ada LPJ</span>`;
+
+                    // Ambil file LPJ terbaru (dari log realisasi atau proker)
+                    let latestLpjUrl = p.file_lpj || '';
+                    if (logs && logs.length > 0) {
+                        for (let i = 0; i < logs.length; i++) {
+                            if (logs[i].file_lpj) {
+                                latestLpjUrl = logs[i].file_lpj;
+                                break;
+                            }
+                        }
                     }
+
+                    const lpjLinkHtml = latestLpjUrl
+                        ? `<a href="${escapeHTML(formatLpjViewUrl(latestLpjUrl))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-emerald-300 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:shadow-xs transition-all" title="Buka Berkas LPJ di tab baru"><i class="fa-solid fa-paperclip"></i> Lihat LPJ</a>`
+                        : '';
+
+                    const countBtnHtml = laporanCount > 0
+                        ? `<button type="button" onclick="openLaporanRealisasiModal('${escapeHTML(p.id_proker)}', 'admin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-sky-200 text-sky-700 bg-sky-50 hover:bg-sky-100 hover:shadow-xs transition-all" title="Klik untuk lihat ${laporanCount} riwayat laporan realisasi"><i class="fa-solid fa-clipboard-list"></i> ${laporanCount} Laporan</button>`
+                        : `<button type="button" onclick="openLaporanRealisasiModal('${escapeHTML(p.id_proker)}', 'admin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100 transition-colors" title="Belum ada riwayat laporan"><i class="fa-regular fa-clock"></i> Belum ada</button>`;
+
+                    laporanBadge = `<div class="flex flex-col items-center gap-1.5">${lpjLinkHtml}${countBtnHtml}</div>`;
 
                     let aksi = '';
                     if (pendingLogsCount > 0) {
                         aksi = `
                             <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="openLaporanRealisasiModal('${escapeHTML(p.id_proker)}', 'admin')" class="px-2.5 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-sm" title="Tinjau & Setujui Laporan">
+                                <button onclick="openLaporanRealisasiModal('${escapeHTML(p.id_proker)}', 'admin')" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-sm animate-pulse" title="Tinjau & Setujui Laporan yang Menunggu">
                                     <i class="fa-solid fa-clipboard-check text-xs"></i> Tinjau (${pendingLogsCount})
                                 </button>
                             </div>`;
@@ -4247,6 +4857,13 @@
                                 </button>
                                 <button onclick="rejectProkerAction('${escapeHTML(p.id_proker)}')" class="w-8 h-8 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Tolak Proker">
                                     <i class="fa-solid fa-xmark text-xs"></i>
+                                </button>
+                            </div>`;
+                    } else if (laporanCount > 0) {
+                        aksi = `
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="openLaporanRealisasiModal('${escapeHTML(p.id_proker)}', 'admin')" class="px-2.5 py-1.5 bg-wahdah-50 hover:bg-wahdah-100 text-wahdah-700 border border-wahdah-200 font-semibold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-xs" title="Tinjau Laporan & Status Persetujuan">
+                                    <i class="fa-solid fa-clipboard-check text-xs"></i> Tinjau LPJ
                                 </button>
                             </div>`;
                     } else {
@@ -4268,6 +4885,15 @@
                             <td class="px-4 py-4 text-center">
                                 <span class="px-2.5 py-0.5 border rounded-full text-[10px] font-bold ${getTrafficLightClasses(persen)}">${persen}%</span>
                             </td>
+                            <td class="px-4 py-4 text-center">
+                                <div class="inline-flex flex-col items-center gap-1">
+                                    <span class="px-2.5 py-0.5 border rounded-full text-xs font-extrabold ${getTrafficLightClasses(skor.nilai_akhir)}" title="Dasar ${skor.nilai_dasar} - Penalti ${skor.penalti_waktu} = ${skor.nilai_akhir}">
+                                        ${skor.nilai_akhir}
+                                    </span>
+                                    <span class="text-[10px] text-gray-500 font-medium">Dasar ${skor.nilai_dasar} - Pen ${skor.penalti_waktu}</span>
+                                    ${getStatusKetepatanBadge(skor.status_ketepatan)}
+                                </div>
+                            </td>
                             <td class="px-4 py-4 text-right text-xs">
                                 <span class="text-gray-500">R: ${formatRp(p.anggaran_rencana)}</span><br>
                                 <span class="font-bold text-wahdah-900">A: ${formatRp(p.anggaran_realisasi)}</span>
@@ -4282,7 +4908,7 @@
                 if (sorted.length > limit) {
                     html += `
                         <tr id="loadMorePersetujuanRow">
-                            <td colspan="8" class="text-center py-4 bg-wahdah-50/30">
+                            <td colspan="9" class="text-center py-4 bg-wahdah-50/30">
                                 <button type="button" onclick="loadMorePersetujuanProker()" class="px-5 py-2 text-xs font-bold text-wahdah-700 bg-white border border-wahdah-200 rounded-xl hover:bg-wahdah-100/70 shadow-sm transition-all inline-flex items-center gap-2">
                                     <i class="fa-solid fa-angles-down"></i> Muat Lebih Banyak (${sorted.length - limit} proker tersisa)
                                 </button>
@@ -4290,7 +4916,7 @@
                         </tr>`;
                 }
 
-                tbody.innerHTML = html || `<tr><td colspan="8" class="text-center py-8 text-gray-500 font-medium">Belum ada Program Kerja dari departemen manapun.</td></tr>`;
+                tbody.innerHTML = html || `<tr><td colspan="9" class="text-center py-8 text-gray-500 font-medium">Belum ada Program Kerja dari departemen manapun.</td></tr>`;
 
                 // Pending-approval badge on the nav item
                 const badge = document.getElementById('navBadgeMenungguProker');
@@ -4518,9 +5144,11 @@
                         const sudahDilaporkan = !!logMap[m];
                         const jadwalBulanIni = jadwalMonthMap[m];
                         const reminder = (jadwalBulanIni && !sudahDilaporkan)
-                            ? `<div class="relative flex items-center justify-center h-full"><span class="w-2.5 h-2.5 rounded-full ${jadwalBulanIni.overdue ? 'bg-rose-600 animate-pulse' : 'bg-rose-300'}" title="${jadwalBulanIni.overdue ? 'Terlambat! ' : 'Rencana: '}${formatTanggalTampilan(jadwalBulanIni.tanggal)} - belum ada laporan realisasi"></span></div>`
+                            ? `<div class="relative flex items-center justify-center h-full"><span class="w-2.5 h-2.5 rounded-full ${jadwalBulanIni.overdue ? 'bg-rose-600 animate-pulse' : 'bg-rose-300'}" title="${jadwalBulanIni.overdue ? 'Terlambat! ' : 'Rencana: '}Tanggal ${formatTanggalTampilan(jadwalBulanIni.tanggal)} - belum ada laporan realisasi"></span></div>`
                             : '';
-                        html += `<td class="px-2 py-2 text-center align-middle border border-gray-100 ${cellClass} relative min-w-[44px]">${rentangDot}${diamond}${reminder}</td>`;
+                        const rentangTarget = inRange ? (p.tanggal_selesai || p.tanggal_mulai) : '';
+                        const cellTarget = jadwalBulanIni ? jadwalBulanIni.tanggal : (inRange ? rentangTarget : '');
+                        html += `<td class="px-2 py-2 text-center align-middle border border-gray-100 ${cellClass} relative min-w-[44px] cursor-pointer hover:bg-wahdah-100/40 transition-colors" onclick="event.stopPropagation(); openLaporanRealisasiModal('${p.id_proker}', 'admin', '${cellTarget || ''}', ${m})">${rentangDot}${diamond}${reminder}</td>`;
                     });
 
                     html += `<td class="px-2 py-3 text-center bg-white md:sticky md:right-0 md:z-10" onclick="event.stopPropagation()">
@@ -4708,9 +5336,11 @@
                         const sudahDilaporkan = !!logMap[m];
                         const jadwalBulanIni = jadwalMonthMap[m];
                         const reminder = (jadwalBulanIni && !sudahDilaporkan)
-                            ? `<div class="relative flex items-center justify-center h-full"><span class="w-2.5 h-2.5 rounded-full ${jadwalBulanIni.overdue ? 'bg-rose-600 animate-pulse' : 'bg-rose-300'}" title="${jadwalBulanIni.overdue ? 'Terlambat! ' : 'Rencana: '}${formatTanggalTampilan(jadwalBulanIni.tanggal)} - belum ada laporan realisasi"></span></div>`
+                            ? `<div class="relative flex items-center justify-center h-full"><span class="w-2.5 h-2.5 rounded-full ${jadwalBulanIni.overdue ? 'bg-rose-600 animate-pulse' : 'bg-rose-300'}" title="${jadwalBulanIni.overdue ? 'Terlambat! ' : 'Rencana: '}Tanggal ${formatTanggalTampilan(jadwalBulanIni.tanggal)} - belum ada laporan realisasi"></span></div>`
                             : '';
-                        html += `<td class="px-2 py-2 text-center align-middle border border-gray-100 ${cellClass} relative min-w-[44px]">${rentangDot}${diamond}${reminder}</td>`;
+                        const rentangTarget = inRange ? (p.tanggal_selesai || p.tanggal_mulai) : '';
+                        const cellTarget = jadwalBulanIni ? jadwalBulanIni.tanggal : (inRange ? rentangTarget : '');
+                        html += `<td class="px-2 py-2 text-center align-middle border border-gray-100 ${cellClass} relative min-w-[44px] cursor-pointer hover:bg-wahdah-100/40 transition-colors" onclick="event.stopPropagation(); openLaporanRealisasiModal('${p.id_proker}', 'view', '${cellTarget || ''}', ${m})">${rentangDot}${diamond}${reminder}</td>`;
                     });
 
                     html += `<td class="px-2 py-3 text-center bg-white md:sticky md:right-0 md:z-10" onclick="event.stopPropagation()">
@@ -4941,18 +5571,16 @@
                 let html = '';
 
                 const prokerCountMap = {};
-                const targetUmumMap = {};   // total target_angka proker kategori Umum per departemen
-                const targetPrimerMap = {}; // total target_angka proker kategori Primer per departemen
                 (appState.proker || []).forEach(p => {
                     if (String(p.is_deleted || 'false') !== 'true') {
                         prokerCountMap[p.id_departemen] = (prokerCountMap[p.id_departemen] || 0) + 1;
-                        const tgt = parseFloat(p.target_angka || 0) || 0;
-                        if (p.kategori_target === 'Primer') {
-                            targetPrimerMap[p.id_departemen] = (targetPrimerMap[p.id_departemen] || 0) + tgt;
-                        } else {
-                            targetUmumMap[p.id_departemen] = (targetUmumMap[p.id_departemen] || 0) + tgt;
-                        }
                     }
+                });
+
+                const ketResult = hitungKetercapaianDepartemen();
+                const deptKetMap = {};
+                (ketResult.per_departemen || []).forEach(dk => {
+                    deptKetMap[dk.id_departemen] = dk;
                 });
 
                 const userMap = {};
@@ -4962,8 +5590,11 @@
 
                 (appState.departemen || []).forEach(d => {
                     const prokerCount = prokerCountMap[d.id_departemen] || 0;
-                    const tuDisplay = targetUmumMap[d.id_departemen] > 0 ? targetUmumMap[d.id_departemen] : '-';
-                    const tpDisplay = targetPrimerMap[d.id_departemen] > 0 ? targetPrimerMap[d.id_departemen] : '-';
+                    const dk = deptKetMap[d.id_departemen] || {};
+                    const tuDisplay = dk.capaian_umum !== null && dk.capaian_umum !== undefined ? `${dk.capaian_umum}%` : '-';
+                    const tpDisplay = dk.capaian_primer !== null && dk.capaian_primer !== undefined ? `${dk.capaian_primer}%` : '-';
+                    const tuTitle = dk.target_umum > 0 ? `Target: ${dk.target_umum}, Realisasi: ${dk.realisasi_umum}` : 'Belum ada proker umum';
+                    const tpTitle = dk.target_primer > 0 ? `Target: ${dk.target_primer}, Realisasi: ${dk.realisasi_primer}` : 'Belum ada proker primer';
                     const ketuaUser = d.id_ketua ? userMap[d.id_ketua] : null;
                     let ketuaDisplay;
                     if (!d.id_ketua) {
@@ -4978,8 +5609,8 @@
                             <td class="px-6 py-4 font-mono text-xs font-bold text-wahdah-700">${escapeHTML(d.id_departemen)}</td>
                             <td class="px-6 py-4 font-bold text-wahdah-900">${escapeHTML(d.nama_departemen)}</td>
                             <td class="px-4 py-4 text-xs">${ketuaDisplay}</td>
-                            <td class="px-4 py-4 text-center font-bold text-xs"><span class="bg-sky-50 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-200">${tuDisplay}</span></td>
-                            <td class="px-4 py-4 text-center font-bold text-xs"><span class="bg-gold-50 text-gold-800 px-2.5 py-1 rounded-lg border border-gold-200">${tpDisplay}</span></td>
+                            <td class="px-4 py-4 text-center font-bold text-xs"><span class="bg-sky-50 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-200" title="${escapeHTML(tuTitle)}">${tuDisplay}</span></td>
+                            <td class="px-4 py-4 text-center font-bold text-xs"><span class="bg-gold-50 text-gold-800 px-2.5 py-1 rounded-lg border border-gold-200" title="${escapeHTML(tpTitle)}">${tpDisplay}</span></td>
                             <td class="px-4 py-4 text-center font-bold text-xs"><span class="bg-wahdah-50 px-2.5 py-1 rounded-lg border border-wahdah-200">${prokerCount} Proker</span></td>
                             <td class="px-6 py-4 text-center">
                                 <div class="flex items-center justify-center gap-2">
@@ -5379,14 +6010,20 @@
 
                 // Pre-index log realisasi per proker untuk lookup O(1)
                 const logsCountMap = {};
+                const logsByProker = {};
                 (appState.realisasiLog || []).forEach(function (r) {
                     if (r && r.id_proker) {
-                        logsCountMap[r.id_proker] = (logsCountMap[r.id_proker] || 0) + 1;
+                        const pid = String(r.id_proker);
+                        logsCountMap[pid] = (logsCountMap[pid] || 0) + 1;
+                        if (!logsByProker[pid]) logsByProker[pid] = [];
+                        logsByProker[pid].push(r);
                     }
                 });
 
                 visibleProker.forEach(p => {
                     let persen = calculatePersen(p.realisasi_angka, p.target_angka);
+                    let pLogs = logsByProker[String(p.id_proker)] || [];
+                    let skor = hitungSkorProker(p, pLogs);
                     let tlClass = getTrafficLightClasses(persen);
                     let statusBadge = getStatusBadgeClasses(p.status_proker);
 
@@ -5426,6 +6063,15 @@
                                 </div>
                                 <span class="px-2.5 py-0.5 border rounded-full text-[10px] font-bold ${tlClass}">${persen}%</span>
                             </td>
+                            <td class="px-4 py-4 text-center">
+                                <div class="inline-flex flex-col items-center gap-1">
+                                    <span class="px-2.5 py-0.5 border rounded-full text-xs font-extrabold ${getTrafficLightClasses(skor.nilai_akhir)}" title="Dasar ${skor.nilai_dasar} - Penalti ${skor.penalti_waktu} = ${skor.nilai_akhir}">
+                                        ${skor.nilai_akhir}
+                                    </span>
+                                    <span class="text-[10px] text-gray-500 font-medium">Dasar ${skor.nilai_dasar} - Pen ${skor.penalti_waktu}</span>
+                                    ${getStatusKetepatanBadge(skor.status_ketepatan)}
+                                </div>
+                            </td>
                             <td class="px-4 py-4 text-right text-xs">
                                 <span class="text-gray-500">R: ${formatRp(p.anggaran_rencana)}</span><br>
                                 <span class="font-bold text-wahdah-900">A: ${formatRp(p.anggaran_realisasi)}</span>
@@ -5444,7 +6090,7 @@
                 if (myProker.length > limit) {
                     html += `
                         <tr id="loadMoreProkerRow">
-                            <td colspan="8" class="text-center py-4 bg-wahdah-50/30">
+                            <td colspan="9" class="text-center py-4 bg-wahdah-50/30">
                                 <button type="button" onclick="loadMoreManajemenProker('${escapeHTML(idDept)}')" class="px-5 py-2 text-xs font-bold text-wahdah-700 bg-white border border-wahdah-200 rounded-xl hover:bg-wahdah-100/70 shadow-sm transition-all inline-flex items-center gap-2">
                                     <i class="fa-solid fa-angles-down"></i> Muat Lebih Banyak (${myProker.length - limit} proker tersisa)
                                 </button>
@@ -5455,18 +6101,33 @@
                 let avg = myProker.length > 0 ? Math.round(sumPersen / myProker.length) : 0;
                 document.getElementById('deptRataCapaian').innerText = avg;
 
-                // Mini-kartu Target Umum & Primer: target & realisasi dijumlah otomatis dari proker per kategori
+                // Mini-kartu Target Umum & Primer: Ketercapaian dihitung dari rata-rata nilai akhir proker per kategori
                 let targetUmumVal = 0, targetPrimerVal = 0;
                 let realUmumVal = 0, realPrimerVal = 0;
+                let scoresUmum = [], scoresPrimer = [];
                 myProker.forEach(function (p) {
                     if (String(p.is_deleted || 'false') === 'true') return;
                     const rv = parseFloat(p.realisasi_angka || 0) || 0;
                     const tv = parseFloat(p.target_angka || 0) || 0;
-                    if (p.kategori_target === 'Primer') { realPrimerVal += rv; targetPrimerVal += tv; }
+                    const kat = (p.kategori_target === 'Primer') ? 'Primer' : 'Umum';
+                    if (kat === 'Primer') { realPrimerVal += rv; targetPrimerVal += tv; }
                     else { realUmumVal += rv; targetUmumVal += tv; }
+
+                    if (!INCLUDE_UNFINISHED && p.status_proker !== 'Disetujui') return;
+
+                    const pLogs = logsByProker[String(p.id_proker)] || [];
+                    const skor = hitungSkorProker(p, pLogs);
+                    if (kat === 'Primer') {
+                        scoresPrimer.push(skor.nilai_akhir);
+                    } else {
+                        scoresUmum.push(skor.nilai_akhir);
+                    }
                 });
-                const fillMiniCard = function (pctId, realId, tgtId, barId, target, realisasi) {
-                    const pct = target > 0 ? Math.round((realisasi / target) * 100 * 10) / 10 : null;
+
+                const pctUmum = scoresUmum.length > 0 ? Math.round((scoresUmum.reduce((a, b) => a + b, 0) / scoresUmum.length) * 10) / 10 : null;
+                const pctPrimer = scoresPrimer.length > 0 ? Math.round((scoresPrimer.reduce((a, b) => a + b, 0) / scoresPrimer.length) * 10) / 10 : null;
+
+                const fillMiniCard = function (pctId, realId, tgtId, barId, target, realisasi, pct) {
                     const pctEl = document.getElementById(pctId);
                     if (pctEl) pctEl.textContent = (pct === null) ? '-' : (pct + '%');
                     const realEl = document.getElementById(realId);
@@ -5476,9 +6137,9 @@
                     const barEl = document.getElementById(barId);
                     if (barEl) barEl.style.width = (pct === null ? 0 : Math.min(100, Math.max(0, pct))) + '%';
                 };
-                fillMiniCard('userUmumPct', 'userUmumRealisasi', 'userUmumTarget', 'userUmumBar', targetUmumVal, realUmumVal);
-                fillMiniCard('userPrimerPct', 'userPrimerRealisasi', 'userPrimerTarget', 'userPrimerBar', targetPrimerVal, realPrimerVal);
-                tbody.innerHTML = html || `<tr><td colspan="8" class="text-center py-8 text-gray-500 font-medium">Belum ada Program Kerja. Silakan klik "Tambah Proker".</td></tr>`;
+                fillMiniCard('userUmumPct', 'userUmumRealisasi', 'userUmumTarget', 'userUmumBar', targetUmumVal, realUmumVal, pctUmum);
+                fillMiniCard('userPrimerPct', 'userPrimerRealisasi', 'userPrimerTarget', 'userPrimerBar', targetPrimerVal, realPrimerVal, pctPrimer);
+                tbody.innerHTML = html || `<tr><td colspan="9" class="text-center py-8 text-gray-500 font-medium">Belum ada Program Kerja. Silakan klik "Tambah Proker".</td></tr>`;
                 filterProkerTable();
             };
 
@@ -5580,15 +6241,21 @@
 
                 // Pre-index log realisasi per proker untuk lookup O(1)
                 const importLogsCountMap = {};
+                const importLogsByProker = {};
                 (appState.realisasiLog || []).forEach(function (r) {
                     if (r && r.id_proker) {
-                        importLogsCountMap[r.id_proker] = (importLogsCountMap[r.id_proker] || 0) + 1;
+                        const pid = String(r.id_proker);
+                        importLogsCountMap[pid] = (importLogsCountMap[pid] || 0) + 1;
+                        if (!importLogsByProker[pid]) importLogsByProker[pid] = [];
+                        importLogsByProker[pid].push(r);
                     }
                 });
 
                 myProker.forEach(p => {
                     let persen = calculatePersen(p.realisasi_angka, p.target_angka);
                     sumPersen += persen;
+                    let pLogs = importLogsByProker[String(p.id_proker)] || [];
+                    let skor = hitungSkorProker(p, pLogs);
                     let tlClass = getTrafficLightClasses(persen);
                     let statusBadge = getStatusBadgeClasses(p.status_proker);
 
@@ -5628,6 +6295,15 @@
                                 </div>
                                 <span class="px-2.5 py-0.5 border rounded-full text-[10px] font-bold ${tlClass}">${persen}%</span>
                             </td>
+                            <td class="px-4 py-4 text-center">
+                                <div class="inline-flex flex-col items-center gap-1">
+                                    <span class="px-2.5 py-0.5 border rounded-full text-xs font-extrabold ${getTrafficLightClasses(skor.nilai_akhir)}" title="Dasar ${skor.nilai_dasar} - Penalti ${skor.penalti_waktu} = ${skor.nilai_akhir}">
+                                        ${skor.nilai_akhir}
+                                    </span>
+                                    <span class="text-[10px] text-gray-500 font-medium">Dasar ${skor.nilai_dasar} - Pen ${skor.penalti_waktu}</span>
+                                    ${getStatusKetepatanBadge(skor.status_ketepatan)}
+                                </div>
+                            </td>
                             <td class="px-4 py-4 text-right text-xs">
                                 <span class="text-gray-500">R: ${formatRp(p.anggaran_rencana)}</span><br>
                                 <span class="font-bold text-wahdah-900">A: ${formatRp(p.anggaran_realisasi)}</span>
@@ -5645,7 +6321,7 @@
 
                 let avg = myProker.length > 0 ? Math.round(sumPersen / myProker.length) : 0;
                 document.getElementById('importProkerRataCapaian').innerText = avg;
-                tbody.innerHTML = html || `<tr><td colspan="8" class="text-center py-8 text-gray-500 font-medium">Belum ada Program Kerja. Silakan klik "Tambah Proker".</td></tr>`;
+                tbody.innerHTML = html || `<tr><td colspan="9" class="text-center py-8 text-gray-500 font-medium">Belum ada Program Kerja. Silakan klik "Tambah Proker".</td></tr>`;
                 filterImportProkerTable();
             };
 
@@ -5950,7 +6626,7 @@
                 }
             };
 
-            window.openLaporanRealisasiModal = function (idProker, mode) {
+            window.openLaporanRealisasiModal = function (idProker, mode, targetTanggal, targetMonth) {
                 const p = (appState.proker || []).find(x => String(x.id_proker) === String(idProker));
                 if (!p) {
                     toast('Program kerja tidak ditemukan', 'warning');
@@ -5967,6 +6643,28 @@
                 if (lpTarget) lpTarget.innerText = `${p.target_angka} ${p.satuan_target}`;
                 document.getElementById('laporanFormTargetInfo').innerText = `${p.target_angka} ${p.satuan_target}`;
                 const fmtTgl = (iso) => formatTanggalTampilan(iso);
+
+                // Update info di read-only header
+                const roNama = document.getElementById('laporanReadOnlyNamaProgram');
+                if (roNama) roNama.innerText = p.nama_program;
+                const roId = document.getElementById('laporanReadOnlyIdProker');
+                if (roId) roId.innerText = p.id_proker;
+                const roTarget = document.getElementById('laporanReadOnlyTargetInfo');
+                if (roTarget) roTarget.innerText = `${p.target_angka} ${p.satuan_target}`;
+                const roRencana = document.getElementById('laporanReadOnlyRencanaTanggal');
+                if (roRencana) {
+                    if (p.mode_jadwal === 'per_kali') {
+                        const jadwalArr = Array.isArray(p.jadwal_rencana) ? p.jadwal_rencana : [];
+                        roRencana.innerText = jadwalArr.length > 0
+                            ? `Rencana: ${jadwalArr.length} kali (${jadwalArr.map(t => fmtTgl(t)).join(', ')})`
+                            : 'Rencana: Jadwal belum diatur';
+                    } else {
+                        roRencana.innerText = (!p.tanggal_mulai && !p.tanggal_selesai)
+                            ? 'Rencana: Tanggal belum diatur'
+                            : `Rencana: ${fmtTgl(p.tanggal_mulai)} s/d ${fmtTgl(p.tanggal_selesai)}`;
+                    }
+                }
+
                 const rencanaEl = document.getElementById('laporanRencanaTanggal');
                 if (rencanaEl) {
                     if (p.mode_jadwal === 'per_kali') {
@@ -5991,20 +6689,47 @@
                 } else {
                     readOnlyWrap.classList.add('d-none');
                     formWrap.classList.remove('d-none');
-                    document.getElementById('laporanTanggal').value = new Date().toISOString().split('T')[0];
+                    document.getElementById('laporanTanggal').value = targetTanggal || new Date().toISOString().split('T')[0];
                     document.getElementById('laporanJumlah').value = 1;
                     document.getElementById('laporanAnggaran').value = 0;
                     document.getElementById('laporanCatatan').value = '';
                     document.getElementById('laporanFileLpj').value = '';
+                    const fInfo = document.getElementById('laporanFileSelectedInfo');
+                    if (fInfo) { fInfo.innerText = ''; fInfo.classList.add('d-none'); }
                     document.getElementById('laporanIdLog').value = '';
                     document.getElementById('laporanFileCurrent').classList.add('d-none');
                     document.getElementById('laporanFileWajib').classList.remove('d-none');
                     document.getElementById('btnSaveLaporanText').innerHTML = '<i class="fa-solid fa-plus"></i> Tambah Laporan';
-                    document.getElementById('btnBatalLaporan').onclick = function () { closeModal('modalLaporanRealisasi'); };
+                    document.getElementById('btnBatalLaporan').onclick = function () {
+                        if (targetTanggal) {
+                            openLaporanRealisasiModal(p.id_proker, 'view', targetTanggal, targetMonth);
+                        } else {
+                            closeModal('modalLaporanRealisasi');
+                        }
+                    };
                 }
+
+                const updateModalScoreSummary = (currentLogs) => {
+                    const skor = hitungSkorProker(p, currentLogs);
+                    const elDasar = document.getElementById('modalScoreNilaiDasar');
+                    if (elDasar) elDasar.innerText = skor.nilai_dasar;
+                    const elPen = document.getElementById('modalScorePenalti');
+                    if (elPen) elPen.innerText = skor.penalti_waktu > 0 ? ('-' + skor.penalti_waktu) : '0';
+                    const elAkhir = document.getElementById('modalScoreNilaiAkhir');
+                    if (elAkhir) elAkhir.innerText = skor.nilai_akhir;
+                    const elBadge = document.getElementById('modalScoreStatusBadge');
+                    if (elBadge) elBadge.innerHTML = getStatusKetepatanBadge(skor.status_ketepatan);
+                    const elRincian = document.getElementById('modalScoreRincian');
+                    if (elRincian) {
+                        elRincian.innerText = `Dasar ${skor.nilai_dasar} - Penalti ${skor.penalti_waktu} = Nilai Akhir ${skor.nilai_akhir} (${skor.status_ketepatan}${skor.hari_terlambat > 0 ? ', terlambat ' + skor.hari_terlambat + ' hari' : ''})`;
+                    }
+                };
+                const cachedLogs = (appState.realisasiLog || []).filter(l => String(l.id_proker) === String(p.id_proker));
+                updateModalScoreSummary(cachedLogs);
 
                 window._laporanRealisasiRefresh = function () {
                     const renderLogs = (logs) => {
+                        updateModalScoreSummary(logs);
                         const list = document.getElementById('laporanRealisasiHistory');
                         if (!list) return;
                         window._laporanLogsCache = {};
@@ -6017,41 +6742,223 @@
 
                         const currentUser = Auth.getUser() || {};
                         const isAdminUser = currentUser.role === 'Admin';
+                        const isMyDept = currentUser.id_departemen === p.id_departemen;
+                        const canAddReport = isAdminUser || isMyDept;
+                        const today = new Date();
+                        today.setHours(0, 0, 0, 0);
 
-                        if (!logs || logs.length === 0) {
-                            list.innerHTML = `<p class="text-xs text-gray-500 text-center py-4">Belum ada riwayat laporan realisasi bertahap.</p>`;
-                            return;
+                        // Pasangkan jadwal rencana dengan log realisasi (seperti aturan penalti di hitungSkorProker)
+                        const sortedSchedules = (Array.isArray(p.jadwal_rencana) ? p.jadwal_rencana : []).slice().sort((a, b) => {
+                            const da = parseLocalDate(a);
+                            const db = parseLocalDate(b);
+                            return (da ? da.getTime() : 0) - (db ? db.getTime() : 0);
+                        });
+
+                        const sortedLogs = (logs || []).slice().sort((a, b) => {
+                            const da = parseLocalDate(a.tanggal_iso || a.tanggal_realisasi);
+                            const db = parseLocalDate(b.tanggal_iso || b.tanggal_realisasi);
+                            return (da ? da.getTime() : 0) - (db ? db.getTime() : 0);
+                        });
+
+                        const scheduleLogMap = {};
+                        sortedSchedules.forEach((tgl, k) => {
+                            scheduleLogMap[tgl] = k < sortedLogs.length ? sortedLogs[k] : null;
+                        });
+
+                        const unreportedList = [];
+                        if (targetTanggal) {
+                            if (p.mode_jadwal === 'per_kali') {
+                                let paired = scheduleLogMap[targetTanggal];
+                                if (paired === undefined) {
+                                    const td = parseLocalDate(targetTanggal);
+                                    const foundSched = sortedSchedules.find(s => {
+                                        const sd = parseLocalDate(s);
+                                        return sd && td && sd.getFullYear() === td.getFullYear() && sd.getMonth() === td.getMonth();
+                                    });
+                                    if (foundSched) paired = scheduleLogMap[foundSched];
+                                    else paired = sortedLogs.length > 0 ? sortedLogs[0] : null;
+                                }
+                                if (!paired) {
+                                    const td = parseLocalDate(targetTanggal);
+                                    unreportedList.push({ tanggal: targetTanggal, isOverdue: td && td < today });
+                                }
+                            } else {
+                                if (!logs || logs.length === 0) {
+                                    const td = parseLocalDate(targetTanggal || p.tanggal_selesai || p.tanggal_mulai);
+                                    const rentangText = p.tanggal_mulai && p.tanggal_selesai
+                                        ? `${formatTanggalTampilan(p.tanggal_mulai)} s/d ${formatTanggalTampilan(p.tanggal_selesai)}`
+                                        : formatTanggalTampilan(targetTanggal || p.tanggal_selesai || p.tanggal_mulai);
+                                    unreportedList.push({ tanggal: targetTanggal || p.tanggal_selesai || p.tanggal_mulai, labelTanggal: rentangText, isOverdue: td && td < today });
+                                }
+                            }
+                        } else {
+                            if (p.mode_jadwal === 'per_kali') {
+                                sortedSchedules.forEach(tgl => {
+                                    if (!scheduleLogMap[tgl]) {
+                                        const td = parseLocalDate(tgl);
+                                        unreportedList.push({ tanggal: tgl, isOverdue: td && td < today });
+                                    }
+                                });
+                            } else if (p.mode_jadwal === 'rentang' && (p.tanggal_selesai || p.tanggal_mulai)) {
+                                if (!logs || logs.length === 0) {
+                                    const dl = parseLocalDate(p.tanggal_selesai || p.tanggal_mulai);
+                                    const rentangText = p.tanggal_mulai && p.tanggal_selesai
+                                        ? `${formatTanggalTampilan(p.tanggal_mulai)} s/d ${formatTanggalTampilan(p.tanggal_selesai)}`
+                                        : formatTanggalTampilan(p.tanggal_selesai || p.tanggal_mulai);
+                                    unreportedList.push({ tanggal: p.tanggal_selesai || p.tanggal_mulai, labelTanggal: rentangText, isOverdue: dl && dl < today });
+                                }
+                            }
                         }
 
-                        list.innerHTML = logs.map(log => {
-                            const statusMap = {
-                                'Menunggu Persetujuan': '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-amber-200 text-amber-700 bg-amber-50">Menunggu</span>',
-                                'Disetujui': '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-200 text-emerald-700 bg-emerald-50">Disetujui</span>',
-                                'Ditolak': '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-rose-200 text-rose-700 bg-rose-50">Ditolak</span>'
-                            };
-                            const statusBadge = statusMap[log.status_approval] || statusMap['Menunggu Persetujuan'];
-                            const locked = !isAdminUser && log.status_approval === 'Disetujui';
-                            const canManage = (mode === 'manage' || !isAdminUser) && !locked;
-                            const canApprove = isAdminUser && log.status_approval === 'Menunggu Persetujuan';
+                        const unreportedHtml = unreportedList.map(item => {
+                            const tglTampilan = item.labelTanggal || formatTanggalTampilan(item.tanggal);
+                            const badgeClass = item.isOverdue
+                                ? 'border-rose-300 text-rose-700 bg-rose-50'
+                                : 'border-amber-300 text-amber-700 bg-amber-50';
+                            const badgeText = item.isOverdue ? 'Terlambat' : 'Belum Jatuh Tempo';
+                            const dotColor = item.isOverdue ? 'bg-rose-600 animate-pulse' : 'bg-rose-300';
                             return `
-                                <div class="flex items-start justify-between gap-3 p-3 bg-white rounded-xl border border-wahdah-100">
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-xs font-bold text-wahdah-900">${formatTanggalTampilan(log.tanggal_iso || log.tanggal_realisasi)} ${statusBadge}</p>
-                                        <p class="text-[11px] text-wahdah-700">Jumlah: <b>${log.jumlah_realisasi}</b> | Anggaran: <b>${formatRp(log.anggaran_realisasi)}</b></p>
-                                        ${log.catatan ? `<p class="text-[10px] text-gray-500 mt-0.5">${escapeHTML(log.catatan)}</p>` : ''}
-                                        ${log.file_lpj ? `<a href="${escapeHTML(formatLpjViewUrl(log.file_lpj))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-sky-600 font-semibold hover:underline mt-1"><i class="fa-solid fa-paperclip"></i> Lihat LPJ</a>` : `<span class="text-[10px] text-gray-400 italic block mt-0.5">LPJ belum ada</span>`}
-                                        ${log.status_approval === 'Ditolak' && log.catatan_admin ? `<p class="text-[10px] text-rose-600 italic mt-0.5"><i class="fa-solid fa-comment-dots"></i> Catatan Admin: ${escapeHTML(log.catatan_admin)}</p>` : ''}
+                                <div class="flex items-start justify-between gap-3 p-3.5 bg-rose-50/70 rounded-xl border border-rose-200 shadow-xs mb-2">
+                                    <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                            <i class="fa-solid fa-calendar-xmark text-sm"></i>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-xs font-bold text-rose-900 leading-tight">
+                                                Rencana: Tanggal ${escapeHTML(tglTampilan)} - belum ada laporan realisasi
+                                            </p>
+                                            <p class="text-[11px] text-rose-700 mt-1 flex items-center gap-1.5 font-medium">
+                                                <span class="inline-block w-2 h-2 rounded-full ${dotColor}"></span>
+                                                <span>${item.isOverdue ? 'Jadwal telah melewati batas waktu' : 'Jadwal belum jatuh tempo'}</span>
+                                                <span class="px-2 py-0.2 rounded-full text-[10px] font-bold border ${badgeClass}">${badgeText}</span>
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center gap-1.5 shrink-0">
-                                        ${canApprove ? `<button onclick="approveLaporanAction('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Setujui"><i class="fa-solid fa-check text-xs"></i></button>` : ''}
-                                        ${canApprove ? `<button onclick="rejectLaporanAction('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Tolak"><i class="fa-solid fa-xmark text-xs"></i></button>` : ''}
-                                        ${canManage ? `<button onclick="editLaporanRealisasi('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-wahdah-50 hover:bg-wahdah-100 text-wahdah-700 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Edit Laporan"><i class="fa-solid fa-pen-to-square text-xs"></i></button>` : ''}
-                                        ${canManage ? `<button onclick="hapusLaporanRealisasi('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Hapus Laporan"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
-                                        ${locked ? `<span class="text-[10px] text-gray-400" title="Sudah disetujui, tidak dapat diubah"><i class="fa-solid fa-lock"></i></span>` : ''}
-                                    </div>
+                                    ${canAddReport ? `
+                                        <button type="button" onclick="openLaporanRealisasiModal('${p.id_proker}', 'edit', '${item.tanggal}')" class="px-2.5 py-1.5 bg-wahdah-700 hover:bg-wahdah-800 text-white font-bold text-xs rounded-lg flex items-center gap-1 transition-colors shrink-0 shadow-xs" title="Buat Laporan Realisasi untuk Jadwal Ini">
+                                            <i class="fa-solid fa-plus text-[10px]"></i> Lapor
+                                        </button>
+                                    ` : ''}
                                 </div>
                             `;
                         }).join('');
+
+                        let logsHtml = '';
+                        if (logs && logs.length > 0) {
+                            logsHtml = logs.map(log => {
+                                const statusMap = {
+                                    'Menunggu Persetujuan': '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-amber-200 text-amber-700 bg-amber-50">Menunggu</span>',
+                                    'Disetujui': '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-200 text-emerald-700 bg-emerald-50">Disetujui</span>',
+                                    'Ditolak': '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-rose-200 text-rose-700 bg-rose-50">Ditolak</span>'
+                                };
+                                const statusBadge = statusMap[log.status_approval] || statusMap['Menunggu Persetujuan'];
+
+                                // Status ketepatan waktu untuk log ini
+                                let lateBadge = '';
+                                let targetSchedStr = null;
+                                let diffDays = null;
+
+                                if (p.mode_jadwal === 'per_kali') {
+                                    const nonRejectedLogs = (logs || []).filter(l => l.status_approval !== 'Ditolak').slice().sort((a, b) => {
+                                        const da = parseLocalDate(a.tanggal_iso || a.tanggal_realisasi);
+                                        const db = parseLocalDate(b.tanggal_iso || b.tanggal_realisasi);
+                                        return (da ? da.getTime() : 0) - (db ? db.getTime() : 0);
+                                    });
+                                    let logIdx = nonRejectedLogs.findIndex(l => String(l.id_log) === String(log.id_log));
+                                    if (logIdx === -1) {
+                                        logIdx = sortedLogs.findIndex(l => String(l.id_log) === String(log.id_log));
+                                    }
+                                    if (logIdx >= 0 && sortedSchedules.length > 0) {
+                                        targetSchedStr = logIdx < sortedSchedules.length ? sortedSchedules[logIdx] : sortedSchedules[sortedSchedules.length - 1];
+                                    }
+                                } else {
+                                    targetSchedStr = p.tanggal_selesai || p.tanggal_mulai;
+                                }
+
+                                if (targetSchedStr) {
+                                    const targetDate = parseLocalDate(targetSchedStr);
+                                    const logDate = parseLocalDate(log.tanggal_iso || log.tanggal_realisasi);
+                                    if (targetDate && logDate) {
+                                        const targetNorm = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+                                        const logNorm = new Date(logDate.getFullYear(), logDate.getMonth(), logDate.getDate());
+                                        diffDays = Math.floor((logNorm.getTime() - targetNorm.getTime()) / 86400000);
+                                        if (diffDays > 0) {
+                                            lateBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border border-rose-200 text-rose-700 bg-rose-50" title="Jadwal Rencana: ${escapeHTML(formatTanggalTampilan(targetSchedStr))} | Terlambat ${diffDays} hari"><i class="fa-solid fa-clock-rotate-left text-[8px]"></i> Terlambat (${diffDays} hari)</span>`;
+                                        } else {
+                                            lateBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-200 text-emerald-700 bg-emerald-50" title="Jadwal Rencana: ${escapeHTML(formatTanggalTampilan(targetSchedStr))} | Tepat Waktu"><i class="fa-solid fa-check text-[8px]"></i> Tepat Waktu</span>`;
+                                        }
+                                    }
+                                }
+
+                                const locked = !isAdminUser && log.status_approval === 'Disetujui';
+                                const canManage = isAdminUser || (mode === 'manage' && !locked);
+                                const canApprove = isAdminUser && log.status_approval === 'Menunggu Persetujuan';
+                                const canRejectApproved = isAdminUser && log.status_approval === 'Disetujui';
+                                const canReapproveRejected = isAdminUser && log.status_approval === 'Ditolak';
+
+                                let lpjDisplay = '';
+                                if (log.file_lpj) {
+                                    lpjDisplay = `<a href="${escapeHTML(formatLpjViewUrl(log.file_lpj))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-sky-600 font-semibold hover:underline mt-1"><i class="fa-solid fa-paperclip"></i> Lihat LPJ</a>`;
+                                } else if (p.file_lpj) {
+                                    lpjDisplay = `<a href="${escapeHTML(formatLpjViewUrl(p.file_lpj))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-semibold hover:underline mt-1"><i class="fa-solid fa-paperclip"></i> Lihat LPJ Proker</a>`;
+                                } else {
+                                    lpjDisplay = `<div class="flex items-center gap-2 mt-1">
+                                        <span class="text-[10px] text-gray-400 italic">LPJ belum ada</span>
+                                        <button type="button" onclick="editLaporanRealisasi('${log.id_log}', '${p.id_proker}')" class="text-[10px] text-wahdah-700 hover:text-wahdah-900 font-bold hover:underline inline-flex items-center gap-1"><i class="fa-solid fa-upload"></i> Unggah LPJ</button>
+                                    </div>`;
+                                }
+
+                                return `
+                                    <div class="flex items-start justify-between gap-3 p-3 bg-white rounded-xl border border-wahdah-100">
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-xs font-bold text-wahdah-900 flex items-center gap-1.5 flex-wrap">
+                                                <span>${formatTanggalTampilan(log.tanggal_iso || log.tanggal_realisasi)}</span>
+                                                ${statusBadge}
+                                                ${lateBadge}
+                                            </p>
+                                            <p class="text-[11px] text-wahdah-700">Jumlah: <b>${log.jumlah_realisasi}</b> | Anggaran: <b>${formatRp(log.anggaran_realisasi)}</b></p>
+                                            ${log.catatan ? `<p class="text-[10px] text-gray-500 mt-0.5">${escapeHTML(log.catatan)}</p>` : ''}
+                                            ${lpjDisplay}
+                                            ${log.status_approval === 'Ditolak' && log.catatan_admin ? `<p class="text-[10px] text-rose-600 italic mt-0.5"><i class="fa-solid fa-comment-dots"></i> Catatan Admin: ${escapeHTML(log.catatan_admin)}</p>` : ''}
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            ${canApprove ? `<button onclick="approveLaporanAction('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Setujui Laporan"><i class="fa-solid fa-check text-xs"></i></button>` : ''}
+                                            ${canApprove ? `<button onclick="rejectLaporanAction('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Tolak Laporan"><i class="fa-solid fa-xmark text-xs"></i></button>` : ''}
+                                            ${canRejectApproved ? `<button onclick="rejectLaporanAction('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Batalkan Persetujuan / Tolak"><i class="fa-solid fa-xmark text-xs"></i></button>` : ''}
+                                            ${canReapproveRejected ? `<button onclick="approveLaporanAction('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Setujui Kembali"><i class="fa-solid fa-check text-xs"></i></button>` : ''}
+                                            ${canManage ? `<button onclick="editLaporanRealisasi('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-wahdah-50 hover:bg-wahdah-100 text-wahdah-700 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Edit Laporan / Upload Berkas LPJ"><i class="fa-solid fa-pen-to-square text-xs"></i></button>` : ''}
+                                            ${canManage ? `<button onclick="hapusLaporanRealisasi('${log.id_log}', '${p.id_proker}')" class="w-8 h-8 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center transition-colors shadow-sm" title="Hapus Laporan"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                                            ${locked ? `<span class="text-[10px] text-gray-400" title="Sudah disetujui, tidak dapat diubah"><i class="fa-solid fa-lock"></i></span>` : ''}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('');
+                        }
+
+                        if (unreportedHtml) {
+                            if (logsHtml) {
+                                list.innerHTML = `
+                                    ${unreportedHtml}
+                                    <div class="mt-3 pt-2 border-t border-wahdah-100/60">
+                                        <p class="text-xs font-bold text-wahdah-900 mb-2 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-clock-rotate-left text-wahdah-600"></i> Riwayat Laporan Sebelumnya:
+                                        </p>
+                                        <div class="space-y-2">${logsHtml}</div>
+                                    </div>
+                                `;
+                            } else {
+                                list.innerHTML = `
+                                    ${unreportedHtml}
+                                    <p class="text-xs text-gray-400 text-center py-2 italic">Belum ada riwayat laporan realisasi bertahap.</p>
+                                `;
+                            }
+                        } else {
+                            if (logsHtml) {
+                                list.innerHTML = `<div class="space-y-2">${logsHtml}</div>`;
+                            } else {
+                                list.innerHTML = `<p class="text-xs text-gray-500 text-center py-4">Belum ada riwayat laporan realisasi bertahap.</p>`;
+                            }
+                        }
                     };
 
                     // Pre-render dari local appState jika ada agar modal instan terisi
@@ -6086,6 +6993,8 @@
                 document.getElementById('laporanAnggaran').value = log.anggaran_realisasi || 0;
                 document.getElementById('laporanCatatan').value = log.catatan || '';
                 document.getElementById('laporanFileLpj').value = '';
+                const fInfo = document.getElementById('laporanFileSelectedInfo');
+                if (fInfo) { fInfo.innerText = ''; fInfo.classList.add('d-none'); }
 
                 const fileCurrent = document.getElementById('laporanFileCurrent');
                 const fileLink = document.getElementById('laporanFileCurrentLink');
@@ -6119,18 +7028,27 @@
             };
 
             window.validateLpjFileInput = function (input) {
+                const infoEl = document.getElementById('laporanFileSelectedInfo');
                 if (input && input.files && input.files.length > 0) {
                     const file = input.files[0];
                     if (!window.isLpjFileValid(file)) {
                         input.value = '';
+                        if (infoEl) { infoEl.innerText = ''; infoEl.classList.add('d-none'); }
                         Swal.fire('Format Berkas Tidak Valid', 'Berkas LPJ wajib berformat PDF atau Word (.pdf, .doc, .docx).', 'warning');
                         return false;
                     }
                     if (file.size > 8 * 1024 * 1024) {
                         input.value = '';
+                        if (infoEl) { infoEl.innerText = ''; infoEl.classList.add('d-none'); }
                         Swal.fire('Berkas Terlalu Besar', 'Ukuran berkas LPJ maksimal 8 MB.', 'warning');
                         return false;
                     }
+                    if (infoEl) {
+                        infoEl.innerHTML = `<i class="fa-solid fa-file-circle-check text-emerald-600"></i> Berkas siap diunggah: <b class="truncate max-w-[200px]">${escapeHTML(file.name)}</b> (${(file.size / 1024).toFixed(1)} KB)`;
+                        infoEl.classList.remove('d-none');
+                    }
+                } else {
+                    if (infoEl) { infoEl.innerText = ''; infoEl.classList.add('d-none'); }
                 }
                 return true;
             };
@@ -6156,10 +7074,20 @@
 
                 let fileData = null, mimeType = null, fileName = null;
                 const getBase64 = (file) => new Promise((resolve, reject) => {
+                    if (!file) return resolve('');
                     const reader = new FileReader();
+                    reader.onload = () => {
+                        try {
+                            const res = String(reader.result || '');
+                            const commaIdx = res.indexOf(',');
+                            const base64 = commaIdx > -1 ? res.slice(commaIdx + 1) : res;
+                            resolve(base64);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    };
+                    reader.onerror = (err) => reject(err || new Error('Gagal membaca berkas'));
                     reader.readAsDataURL(file);
-                    reader.onload = () => resolve(reader.result.split(',')[1]);
-                    reader.onerror = error => reject(error);
                 });
 
                 if (fileInput.files.length > 0) {
@@ -6172,9 +7100,18 @@
                         return Swal.fire('Berkas Terlalu Besar', 'Ukuran berkas maksimal 8MB.', 'warning');
                     }
                     showLoading('Memproses berkas LPJ...');
-                    fileData = await getBase64(file);
-                    mimeType = file.type;
-                    fileName = file.name;
+                    try {
+                        fileData = await getBase64(file);
+                    } catch (e) {
+                        hideLoading();
+                        return Swal.fire('Gagal Membaca Berkas', 'Peramban gagal membaca isi berkas LPJ: ' + (e.message || ''), 'error');
+                    }
+                    if (!fileData) {
+                        hideLoading();
+                        return Swal.fire('Berkas Kosong', 'Berkas LPJ yang dipilih tidak memiliki isi (0 byte). Silakan pilih berkas yang valid.', 'warning');
+                    }
+                    mimeType = file.type || 'application/octet-stream';
+                    fileName = file.name || 'LPJ.pdf';
                 } else if (!isEdit) {
                     return Swal.fire('LPJ Diperlukan', 'File LPJ wajib diunggah untuk setiap laporan realisasi.', 'warning');
                 }
@@ -6190,10 +7127,18 @@
                     catatan: document.getElementById('laporanCatatan').value
                 };
 
+                const fileFields = fileData ? {
+                    fileData: fileData,
+                    file_data: fileData,
+                    fileName: fileName,
+                    file_name: fileName,
+                    mimeType: mimeType
+                } : {};
+
                 const action = isEdit ? 'updateRealisasiLog' : 'addRealisasiLog';
                 const payload = isEdit
-                    ? Object.assign({}, basePayload, { id_log: idLog, fileData: fileData, mimeType: mimeType, fileName: fileName })
-                    : Object.assign({}, basePayload, { fileData: fileData, mimeType: mimeType, fileName: fileName });
+                    ? Object.assign({}, basePayload, { id_log: idLog }, fileFields)
+                    : Object.assign({}, basePayload, fileFields);
 
                 const res = await apiService(action, payload);
                 hideLoading();
@@ -6202,18 +7147,26 @@
                 if (res.success) {
                     toast(res.message || (isEdit ? 'Laporan berhasil diperbarui' : 'Laporan realisasi ditambahkan'));
                     document.getElementById('formLaporanRealisasi').reset();
+                    const infoEl = document.getElementById('laporanFileSelectedInfo');
+                    if (infoEl) { infoEl.innerText = ''; infoEl.classList.add('d-none'); }
                     document.getElementById('laporanIdProker').value = idProker;
                     document.getElementById('laporanIdLog').value = '';
                     closeModal('modalLaporanRealisasi');
                     if (res.data) {
                         if (!appState.realisasiLog) appState.realisasiLog = [];
+                        const incomingLog = res.data.log || (res.data.id_log ? res.data : null);
                         if (isEdit && res.data.id_log) {
                             const idx = appState.realisasiLog.findIndex(l => String(l.id_log) === String(res.data.id_log));
                             if (idx > -1) {
-                                appState.realisasiLog[idx] = Object.assign({}, appState.realisasiLog[idx], res.data);
+                                appState.realisasiLog[idx] = Object.assign({}, appState.realisasiLog[idx], incomingLog || res.data);
                             }
-                        } else if (res.data.log) {
-                            appState.realisasiLog.push(res.data.log);
+                        } else if (incomingLog) {
+                            const existingIdx = appState.realisasiLog.findIndex(l => String(l.id_log) === String(incomingLog.id_log));
+                            if (existingIdx > -1) {
+                                appState.realisasiLog[existingIdx] = Object.assign({}, appState.realisasiLog[existingIdx], incomingLog);
+                            } else {
+                                appState.realisasiLog.push(incomingLog);
+                            }
                         }
                         if (res.data.proker_update) {
                             const p = (appState.proker || []).find(x => String(x.id_proker) === String(res.data.id_proker || idProker));
