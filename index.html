@@ -404,7 +404,7 @@
                     <i class="fa-solid fa-sitemap w-5 text-center text-gold-400"></i> <span>Master Departemen</span>
                 </button>
                 <button type="button"
-                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 hover:text-white transition-all"
+                    class="nav-btn super-admin-only d-none w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 hover:text-white transition-all"
                     onclick="showPage('viewUsersAdmin', this)">
                     <i class="fa-solid fa-users-gear w-5 text-center text-gold-400"></i> <span>Kelola Pengguna</span>
                 </button>
@@ -414,12 +414,12 @@
                     <i class="fa-solid fa-file-import w-5 text-center text-gold-400"></i> <span>Import Proker</span>
                 </button>
                 <button type="button"
-                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 hover:text-white transition-all"
+                    class="nav-btn super-admin-only d-none w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 hover:text-white transition-all"
                     onclick="showPage('viewAuditLog', this)">
                     <i class="fa-solid fa-clipboard-list w-5 text-center text-gold-400"></i> <span>Audit Log</span>
                 </button>
                 <button type="button"
-                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 hover:text-white transition-all"
+                    class="nav-btn super-admin-only d-none w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-wahdah-100 hover:bg-white/10 hover:text-white transition-all"
                     onclick="showPage('viewLoginHistory', this)">
                     <i class="fa-solid fa-clock-rotate-left w-5 text-center text-gold-400"></i> <span>Riwayat
                         Login</span>
@@ -2301,6 +2301,7 @@
                             onchange="toggleAddUserDeptWrap(this.value)">
                             <option value="User">User (Departemen)</option>
                             <option value="Admin">Admin</option>
+                            <option value="Super Admin">Super Admin</option>
                         </select>
                     </div>
                     <div id="addUDeptWrap">
@@ -2356,6 +2357,7 @@
                             onchange="toggleEditUserDeptWrap(this.value)">
                             <option value="User">User</option>
                             <option value="Admin">Admin</option>
+                            <option value="Super Admin">Super Admin</option>
                         </select>
                     </div>
                     <div id="editUDeptWrap">
@@ -2602,6 +2604,7 @@
                     { id_departemen: 'd3', nama_departemen: 'Departemen Humas & Media', id_ketua: '' }
                 ],
                 users: [
+                    { id_user: 'u0', nama_lengkap: 'Super Admin', email: 'superadmin', role: 'Super Admin', id_departemen: '', is_deleted: 'false' },
                     { id_user: 'u1', nama_lengkap: 'Admin Eksekutif', email: 'admin', role: 'Admin', id_departemen: '', is_deleted: 'false' },
                     { id_user: 'u2', nama_lengkap: 'Ketua Dakwah', email: 'dakwah', role: 'User', id_departemen: 'd1', is_deleted: 'false' },
                     { id_user: 'u3', nama_lengkap: 'Ketua Kaderisasi', email: 'kaderisasi', role: 'User', id_departemen: 'd2', is_deleted: 'false' }
@@ -2623,6 +2626,22 @@
                     { id_log: 'LOG-2', id_proker: 'PROK-demo1', id_departemen: 'd1', tanggal_realisasi: 'Sat Sep 26 2026', jumlah_realisasi: 5, anggaran_realisasi: 2500000, file_lpj: 'https://drive.google.com/lpj2', catatan: '', created_by: 'u2', created_at: '2026-09-26 10:00:00', status_approval: 'Menunggu Persetujuan', catatan_admin: '', approved_by: '', approved_at: '' }
                 ]
             };
+
+            // ==========================================
+            // ROLE HELPERS
+            // ==========================================
+            const SUPER_ADMIN_ONLY_PAGES = ['viewUsersAdmin', 'viewAuditLog', 'viewLoginHistory'];
+            function isSuperAdminRole(role) {
+                return role === 'Super Admin';
+            }
+            function isAdminRole(role) {
+                return role === 'Admin' || role === 'Super Admin';
+            }
+            function getRoleBadgeClass(role) {
+                if (role === 'Super Admin') return 'bg-amber-100 text-amber-800 border-amber-200';
+                if (role === 'Admin') return 'bg-purple-100 text-purple-800 border-purple-200';
+                return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            }
 
             // ==========================================
             // UNIVERSAL API SERVICE
@@ -2680,7 +2699,7 @@
                             }
                         } else if (action === 'getAllData') {
                             const user = Auth.getUser() || { role: 'Admin' };
-                            if (user.role === 'Admin') {
+                            if (isAdminRole(user.role)) {
                                 res = { success: true, data: JSON.parse(JSON.stringify(MOCK_DB)) };
                             } else {
                                 res = {
@@ -2988,9 +3007,9 @@
                             res = { success: true, message: 'OK' };
                         } else if (action === 'getNotifSummary') {
                             const user = Auth.getUser();
-                            if (user && user.role === 'Admin') {
+                            if (user && isAdminRole(user.role)) {
                                 const pending = (MOCK_DB.realisasiLog || []).filter(r => r.status_approval === 'Menunggu Persetujuan').length;
-                                res = { success: true, data: { role: 'Admin', pendingCount: pending, unreadNotifCount: 0, notifikasi: [] } };
+                                res = { success: true, data: { role: user.role, pendingCount: pending, unreadNotifCount: 0, notifikasi: [] } };
                             } else if (user && user.role === 'User') {
                                 const notifs = (MOCK_DB.notifikasi || []).filter(n => String(n.id_departemen) === String(user.id_departemen));
                                 const unread = notifs.filter(n => !n.dibaca).length;
@@ -3794,6 +3813,17 @@
             };
 
             window.showPage = function (pageId, btnElement) {
+                const currentUser = Auth.getUser();
+                if (currentUser && SUPER_ADMIN_ONLY_PAGES.includes(pageId) && !isSuperAdminRole(currentUser.role)) {
+                    toast('Akses ditolak: Halaman ini khusus Super Admin', 'error');
+                    const fallbackPage = isAdminRole(currentUser.role) ? 'viewDashboardAdmin' : 'viewManajemenProker';
+                    if (pageId !== fallbackPage) {
+                        const fallbackBtn = document.querySelector(`.nav-btn[onclick*="${fallbackPage}"]`);
+                        return window.showPage(fallbackPage, fallbackBtn);
+                    }
+                    return;
+                }
+
                 document.querySelectorAll('.app-page').forEach(el => el.classList.add('d-none'));
 
                 const targetView = document.getElementById(pageId);
@@ -3986,11 +4016,16 @@
 
                     document.getElementById('sidebarUserName').textContent = user.nama_lengkap;
 
-                    document.querySelectorAll('.admin-only, .user-only').forEach(el => el.classList.add('d-none'));
+                    document.querySelectorAll('.admin-only, .super-admin-only, .user-only').forEach(el => el.classList.add('d-none'));
 
-                    if (user.role === 'Admin') {
+                    if (isAdminRole(user.role)) {
                         document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('d-none'));
-                        document.getElementById('pageSubtitle').textContent = 'Portal Eksekutif Wahdah Islamiyah';
+                        if (isSuperAdminRole(user.role)) {
+                            document.querySelectorAll('.super-admin-only').forEach(el => el.classList.remove('d-none'));
+                        }
+                        document.getElementById('pageSubtitle').textContent = isSuperAdminRole(user.role)
+                            ? 'Portal Super Admin Wahdah Islamiyah'
+                            : 'Portal Eksekutif Wahdah Islamiyah';
                         loadAppData('viewDashboardAdmin');
                     } else {
                         document.querySelectorAll('.user-only').forEach(el => el.classList.remove('d-none'));
@@ -4090,13 +4125,13 @@
                 let activeView = defaultView;
                 if (!activeView) {
                     const visibleEl = document.querySelector('.app-page:not(.d-none)');
-                    activeView = visibleEl ? visibleEl.id : (user.role === 'Admin' ? 'viewDashboardAdmin' : 'viewManajemenProker');
+                    activeView = visibleEl ? visibleEl.id : (isAdminRole(user.role) ? 'viewDashboardAdmin' : 'viewManajemenProker');
                 }
 
-                const navBtnSelector = user.role === 'Admin'
+                const navBtnSelector = isAdminRole(user.role)
                     ? `.admin-only .nav-btn[onclick*="${activeView}"]`
                     : `.user-only .nav-btn[onclick*="${activeView}"]`;
-                const navBtn = document.querySelector(navBtnSelector) || (user.role === 'Admin' ? document.querySelector('.admin-only .nav-btn') : document.querySelector('.user-only .nav-btn'));
+                const navBtn = document.querySelector(navBtnSelector) || (isAdminRole(user.role) ? document.querySelector('.admin-only .nav-btn') : document.querySelector('.user-only .nav-btn'));
 
                 showPage(activeView, navBtn);
             }
@@ -4183,7 +4218,7 @@
                 Object.keys(window._renderedPages).forEach(k => { window._renderedPages[k] = false; });
 
                 const activeEl = document.querySelector('.app-page:not(.d-none)');
-                const activeId = activeEl ? activeEl.id : (user.role === 'Admin' ? 'viewDashboardAdmin' : 'viewManajemenProker');
+                const activeId = activeEl ? activeEl.id : (isAdminRole(user.role) ? 'viewDashboardAdmin' : 'viewManajemenProker');
                 window.renderPageView(activeId, user);
                 window._renderedPages[activeId] = true;
             };
@@ -4192,7 +4227,7 @@
                 const logs = appState.realisasiLog || [];
                 if (!user) return;
 
-                if (user.role === 'Admin') {
+                if (isAdminRole(user.role)) {
                     const pendingLogs = logs.filter(function (l) { return l.status_approval === 'Menunggu Persetujuan'; }).length;
                     const pendingProker = (appState.proker || []).filter(function (p) {
                         return String(p.is_deleted || 'false') !== 'true' && p.status_proker === 'Menunggu Persetujuan';
@@ -5791,9 +5826,7 @@
                 const visibleUsers = usersList.slice(0, limit);
 
                 visibleUsers.forEach(u => {
-                    const roleBadge = u.role === 'Admin'
-                        ? 'bg-purple-100 text-purple-800 border-purple-200'
-                        : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                    const roleBadge = getRoleBadgeClass(u.role);
                     const deptLabel = u.role === 'User' ? (getDeptName(u.id_departemen) || '-') : '<span class="text-gray-400 font-normal">Seluruh Akses</span>';
                     const isDeleted = String(u.is_deleted || 'false') === 'true';
                     const deleteBtn = isDeleted
@@ -5848,11 +5881,11 @@
             };
 
             window.toggleAddUserDeptWrap = function (role) {
-                document.getElementById('addUDeptWrap').classList.toggle('d-none', role === 'Admin');
+                document.getElementById('addUDeptWrap').classList.toggle('d-none', isAdminRole(role));
             };
 
             window.toggleEditUserDeptWrap = function (role) {
-                document.getElementById('editUDeptWrap').classList.toggle('d-none', role === 'Admin');
+                document.getElementById('editUDeptWrap').classList.toggle('d-none', isAdminRole(role));
             };
 
             window.submitAddUser = async function () {
@@ -6189,7 +6222,7 @@
 
             window.openAddProkerModal = function () {
                 const user = Auth.getUser() || {};
-                if (user.role === 'Admin') {
+                if (isAdminRole(user.role)) {
                     // Admin wajib memilih departemen tujuan lebih dahulu (dropdown
                     // pada halaman Import Proker) agar proker tidak dibuat tanpa dept.
                     const sel = document.getElementById('importProkerDeptSelect');
@@ -6344,7 +6377,7 @@
 
             window.submitAddProker = async function () {
                 const user = Auth.getUser();
-                const isAdminImport = user.role === 'Admin' && window.currentImportProkerDept;
+                const isAdminImport = isAdminRole(user.role) && window.currentImportProkerDept;
                 const tanggalMulai = document.getElementById('addTanggalMulai').value;
                 const tanggalSelesai = document.getElementById('addTanggalSelesai').value;
                 if (tanggalMulai && tanggalSelesai && tanggalSelesai < tanggalMulai) {
@@ -6741,7 +6774,7 @@
                         if (totEl) totEl.innerText = totalDisetujui;
 
                         const currentUser = Auth.getUser() || {};
-                        const isAdminUser = currentUser.role === 'Admin';
+                        const isAdminUser = isAdminRole(currentUser.role);
                         const isMyDept = currentUser.id_departemen === p.id_departemen;
                         const canAddReport = isAdminUser || isMyDept;
                         const today = new Date();
@@ -8047,7 +8080,7 @@
                         notifikasi: res.notifications || []
                     };
 
-                    if (user.role === 'Admin') {
+                    if (isAdminRole(user.role)) {
                         const pending = Number(data.pendingCount) || 0;
                         const pertamaKali = window._lastPendingCount === undefined;
                         const prev = window._lastPendingCount || 0;
@@ -8187,7 +8220,7 @@
                         <tr class="hover:bg-wahdah-50/50 transition-colors">
                             <td class="px-6 py-4 text-xs text-wahdah-700 whitespace-nowrap">${formatTanggalTampilan(a.waktu, true)}</td>
                             <td class="px-6 py-4 font-bold text-wahdah-900">${escapeHTML(a.nama_user || '-')}</td>
-                            <td class="px-4 py-4 text-center whitespace-nowrap"><span class="px-2.5 py-1 text-[10px] font-bold rounded-full border ${a.role === 'Admin' ? 'bg-purple-100 text-purple-800 border-purple-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'}">${escapeHTML(a.role || 'User')}</span></td>
+                            <td class="px-4 py-4 text-center whitespace-nowrap"><span class="px-2.5 py-1 text-[10px] font-bold rounded-full border ${getRoleBadgeClass(a.role)}">${escapeHTML(a.role || 'User')}</span></td>
                             <td class="px-6 py-4 text-xs font-semibold text-wahdah-800">${escapeHTML(a.aksi)}</td>
                             <td class="px-6 py-4 text-xs text-wahdah-700">${escapeHTML(a.modul)}</td>
                             <td class="px-6 py-4 text-xs text-wahdah-700">${escapeHTML(a.catatan || '-')}</td>
@@ -8316,7 +8349,7 @@
                             <td class="px-6 py-4 text-xs text-wahdah-700 whitespace-nowrap">${formatTanggalTampilan(l.waktu_logout, true)}</td>
                             <td class="px-6 py-4 font-bold text-wahdah-900">${escapeHTML(l.nama_user || '-')}</td>
                             <td class="px-6 py-4 text-xs text-wahdah-700">${escapeHTML(l.email || '-')}</td>
-                            <td class="px-4 py-4 text-center whitespace-nowrap"><span class="px-2.5 py-1 text-[10px] font-bold rounded-full border ${l.role === 'Admin' ? 'bg-purple-100 text-purple-800 border-purple-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'}">${escapeHTML(l.role || 'User')}</span></td>
+                            <td class="px-4 py-4 text-center whitespace-nowrap"><span class="px-2.5 py-1 text-[10px] font-bold rounded-full border ${getRoleBadgeClass(l.role)}">${escapeHTML(l.role || 'User')}</span></td>
                             <td class="px-4 py-4 text-center whitespace-nowrap"><span class="px-2.5 py-1 text-[10px] font-bold rounded-full border ${l.status === 'Login' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-gray-100 text-gray-700 border-gray-200'}">${escapeHTML(l.status || '-')}</span></td>
                         </tr>`;
                 });
