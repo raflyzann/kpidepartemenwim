@@ -1,4 +1,4 @@
-<!-- Generated & Polished by Antigravity for KPI Departemen Wahdah Islamiyah -->
+﻿<!-- Generated & Polished by Antigravity for KPI Departemen Wahdah Islamiyah -->
 <!DOCTYPE html>
 <html lang="id">
 
@@ -12,7 +12,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="dns-prefetch" href="https://script.google.com">
 
     <!-- Tailwind CSS (Play CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2508,9 +2507,7 @@
     <!-- ========================================== -->
     <script>
         (function () {
-            // Configuration URL (Optional fallback for external REST testing)
-            // WAJIB DIISI: Tempel URL Web App hasil "Deploy" dari Google Apps Script di sini.
-            // Contoh: https://script.google.com/macros/s/AKfycbx.../exec
+            // URL endpoint API backend cPanel (index.php)
             const API_URL = "https://kpidepartemen.wahdahislamiyahmakassar.my.id/index.php";
 
             const Auth = {
@@ -2532,12 +2529,12 @@
                     try {
                         if (!userRole) return null;
                         const key = this.CACHE_KEY_PREFIX + userRole + '_' + (userId || '');
-                        const raw = localStorage.getItem(key);
+                        const raw = sessionStorage.getItem(key);
                         if (!raw) return null;
                         const parsed = JSON.parse(raw);
                         // Kadaluarsa otomatis setelah 48 jam
                         if (!parsed.timestamp || (Date.now() - parsed.timestamp > 48 * 60 * 60 * 1000)) {
-                            localStorage.removeItem(key);
+                            sessionStorage.removeItem(key);
                             return null;
                         }
                         return parsed.data;
@@ -2557,7 +2554,7 @@
                             realisasiLog: data.realisasiLog || [],
                             notifikasi: data.notifikasi || []
                         };
-                        localStorage.setItem(key, JSON.stringify({
+                        sessionStorage.setItem(key, JSON.stringify({
                             timestamp: Date.now(),
                             data: cachePayload
                         }));
@@ -2573,10 +2570,10 @@
                 },
                 clear: function () {
                     try {
-                        for (let i = localStorage.length - 1; i >= 0; i--) {
-                            const k = localStorage.key(i);
+                        for (let i = sessionStorage.length - 1; i >= 0; i--) {
+                            const k = sessionStorage.key(i);
                             if (k && k.indexOf(this.CACHE_KEY_PREFIX) === 0) {
-                                localStorage.removeItem(k);
+                                sessionStorage.removeItem(k);
                             }
                         }
                     } catch (e) { }
@@ -2647,27 +2644,8 @@
             // UNIVERSAL API SERVICE
             // ==========================================
             async function apiService(action, payload = {}) {
-                // Method 1: Google Apps Script Native RPC (Fastest & No CORS issue)
-                if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    return new Promise((resolve) => {
-                        google.script.run
-                            .withSuccessHandler((res) => {
-                                if (res && res.sessionExpired) {
-                                    handleSessionExpired();
-                                    resolve({ success: false, message: 'Sesi berakhir', sessionExpired: true });
-                                } else {
-                                    resolve(res);
-                                }
-                            })
-                            .withFailureHandler((err) => {
-                                resolve({ success: false, message: err.message || 'Gagal terhubung ke GAS' });
-                            })
-                            .apiHandler(action, Auth.getToken(), payload);
-                    });
-                }
-
-                // Method 2: External HTTP POST Fetch API (cPanel MySQL / GAS)
-                if (API_URL && API_URL !== "GANTI_DENGAN_URL_GAS_ANDA") {
+                // Method 1: HTTP POST ke backend cPanel (MySQL)
+                if (API_URL) {
                     try {
                         const response = await fetch(API_URL, {
                             method: 'POST',
@@ -2685,14 +2663,14 @@
                     }
                 }
 
-                // Method 3: Local Mock DB (Offline Preview)
+                // Method 2: Local Mock DB (Offline Preview)
                 return new Promise((resolve) => {
                     setTimeout(() => {
                         let res = { success: false, message: 'Aksi tidak didukung' };
 
                         if (action === 'login') {
                             const user = MOCK_DB.users.find(u => u.email.toLowerCase() === payload.email.toLowerCase());
-                            if (user && (payload.pin === 'Admin@2026' || payload.pin === '123456')) {
+                            if (user && payload.pin === 'Admin@2026') {
                                 res = { success: true, user: user, token: 'mock-token-' + Date.now() };
                             } else {
                                 res = { success: false, message: 'Email/Username atau Password salah' };
@@ -4082,6 +4060,10 @@
                     if (res.isConfirmed) {
                         showLoading('Keluar dari sistem...');
                         try {
+                            // Pastikan "tandai dibaca" sudah tersimpan di server sebelum sesi dihapus.
+                            if (window._pendingMarkRead) {
+                                try { await window._pendingMarkRead; } catch (e) { }
+                            }
                             // Tunggu sampai sesi di server benar-benar dihapus.
                             await apiService('logout');
                         } finally {
@@ -7603,12 +7585,24 @@
             window.clearNotifications = async function () {
                 const user = Auth.getUser();
                 if (user && user.role === 'User') {
-                    // Tandai dibaca (disimpan di server), notifikasi tetap tampil sebagai riwayat
-                    (appState.notifications || []).forEach(function (n) { n.read = true; });
-                    (appState.notifikasi || []).forEach(function (n) { n.dibaca = true; });
-                    updateNotifBadge();
-                    renderNotifList();
-                    try { await apiService('markNotifikasiDibaca', { all: true }); } catch (e) { }
+                    // Tandai dibaca di server dulu, baru perbarui tampilan dan cache
+                    const markPromise = apiService('markNotifikasiDibaca', { all: true }).then(function (res) {
+                        if (!res || !res.success) {
+                            toast((res && res.message) || 'Gagal menandai notifikasi sebagai dibaca', 'error');
+                            return false;
+                        }
+                        (appState.notifications || []).forEach(function (n) { n.read = true; });
+                        (appState.notifikasi || []).forEach(function (n) { n.dibaca = true; });
+                        updateNotifBadge();
+                        renderNotifList();
+                        AppCache.saveCurrentState();
+                        return true;
+                    }).catch(function () {
+                        toast('Gagal menandai notifikasi sebagai dibaca', 'error');
+                        return false;
+                    });
+                    window._pendingMarkRead = markPromise;
+                    await markPromise;
                     return;
                 }
                 appState.notifications = [];
