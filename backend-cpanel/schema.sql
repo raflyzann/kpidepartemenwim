@@ -162,10 +162,10 @@ INSERT INTO `departemen` (`id_departemen`, `nama_departemen`, `id_ketua`) VALUES
 ON DUPLICATE KEY UPDATE `nama_departemen` = VALUES(`nama_departemen`);
 
 INSERT INTO `users` (`id_user`, `nama_lengkap`, `email`, `pin_hash`, `role`, `id_departemen`, `email_notifikasi`, `is_deleted`) VALUES
-('u0', 'Super Admin', 'superadmin', '$2y$10$w0vQyZJ5l.o4nO1b8p0Npeq.d7hQO97vI4zJomjFmPj4X4GkX9y7m', 'Super Admin', '', '', 'false'),
-('u1', 'Admin Eksekutif', 'admin', '$2y$10$w0vQyZJ5l.o4nO1b8p0Npeq.d7hQO97vI4zJomjFmPj4X4GkX9y7m', 'Admin', '', '', 'false'),
-('u2', 'Ketua Dakwah', 'dakwah', '$2y$10$w0vQyZJ5l.o4nO1b8p0Npeq.d7hQO97vI4zJomjFmPj4X4GkX9y7m', 'User', 'd1', '', 'false'),
-('u3', 'Ketua Kaderisasi', 'kaderisasi', '$2y$10$w0vQyZJ5l.o4nO1b8p0Npeq.d7hQO97vI4zJomjFmPj4X4GkX9y7m', 'User', 'd2', '', 'false')
+('u0', 'Super Admin', 'superadmin', '$2y$12$CYA5JrwZ.3Aamu2zsdvhretV.8deVyYZ9Ra8wQYsZ2Wwi973WpKRG', 'Super Admin', '', '', 'false'),
+('u1', 'Admin Eksekutif', 'admin', '$2y$12$CYA5JrwZ.3Aamu2zsdvhretV.8deVyYZ9Ra8wQYsZ2Wwi973WpKRG', 'Admin', '', '', 'false'),
+('u2', 'Ketua Dakwah', 'dakwah', '$2y$12$CYA5JrwZ.3Aamu2zsdvhretV.8deVyYZ9Ra8wQYsZ2Wwi973WpKRG', 'User', 'd1', '', 'false'),
+('u3', 'Ketua Kaderisasi', 'kaderisasi', '$2y$12$CYA5JrwZ.3Aamu2zsdvhretV.8deVyYZ9Ra8wQYsZ2Wwi973WpKRG', 'User', 'd2', '', 'false')
 ON DUPLICATE KEY UPDATE `nama_lengkap` = VALUES(`nama_lengkap`);
 
 INSERT INTO `proker` (`id_proker`, `id_departemen`, `nama_program`, `target_angka`, `satuan_target`, `realisasi_angka`, `anggaran_rencana`, `anggaran_realisasi`, `status_proker`, `kategori_target`, `mode_jadwal`, `is_deleted`) VALUES
