@@ -198,8 +198,12 @@ KPI_DB_PASS=ISI_PASSWORD_DATABASE_ANDA_DISINI
 - CWP → **PHP Configuration / PHP Selector** → PHP 8.1 ke atas disarankan.
   (Kode sudah kompatibel PHP 7.4+ juga.)
 - **Permission WAJIB:** folder `755`, file `644`.
-  Jangan biarkan file `666` atau folder `777` — CWP (suPHP/PHP-FPM)
-  akan menolak eksekusi dan memunculkan **500 Internal Server Error**.
+  Jangan biarkan file `666` atau folder `777` — CWP (suPHP/PHP-CGI)
+  akan menolak eksekusi dengan error:
+  `SoftException in Application.cpp: Directory "..." is writeable by group`
+  lalu semua file PHP memunculkan **500 Internal Server Error**.
+  Folder upload (`kpi-api/legacy/uploads/lpj/`, `kpi-api/storage/uploads/lpj/`)
+  cukup `755` karena PHP berjalan sebagai owner (wahda588).
 - `public_html/kpi-api/storage/uploads/lpj/` harus bisa ditulis (755/775).
 - `storage/.htaccess` sudah mencegah `demo.sqlite` diakses langsung.
 
