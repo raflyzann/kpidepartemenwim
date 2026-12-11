@@ -85,6 +85,25 @@ final class UserModel extends Model
         );
     }
 
+    /** ID user aktif pada sebuah departemen (untuk notifikasi). */
+    public static function idsByDepartemen(string $idDept): array
+    {
+        $rows = self::all(
+            "SELECT id_user FROM users WHERE id_departemen = ? AND is_deleted = 'false'",
+            [$idDept]
+        );
+        return array_column($rows, 'id_user');
+    }
+
+    /** ID semua Admin / Super Admin aktif (untuk notifikasi persetujuan). */
+    public static function adminIds(): array
+    {
+        $rows = self::all(
+            "SELECT id_user FROM users WHERE role IN ('Admin', 'Super Admin') AND is_deleted = 'false'"
+        );
+        return array_column($rows, 'id_user');
+    }
+
     public static function list(array $user): array
     {
         $role = strtolower(trim((string)($user['role'] ?? '')));

@@ -69,10 +69,12 @@ index.html (View)
 | `getAllData` | `DataController` | `DataService` + `ScoringService` |
 | `getKetercapaianTarget` | `DataController` | `KetercapaianService` |
 | `addDepartemen`, `editDepartemen`, `deleteDepartemen` | `DepartemenController` | `DepartemenService` |
+| `addProker`, `editProker`, `editProkerTanggalRencana`, `deleteProker`, `softDeleteProker`, `restoreProker`, `approveProker`, `rejectProker`, `updateProkerRealisasi`, `duplicateProker`, `getRealisasiLogByProker` | `ProkerController` | `ProkerService` |
+
+| `addRealisasiLog`, `updateRealisasiLog`, `approveRealisasiLog`, `rejectRealisasiLog`, `deleteRealisasiLog` | `RealisasiController` | `RealisasiService` + `UploadService` |
 
 ### Masih diteruskan ke backend lama (fallback otomatis)
-`addProker`, `editProker`, `approveProker`, `addRealisasiLog`, `approveRealisasiLog`,
-`saveEvaluasi`, `addUser`, `resetUserPin`, `editUser`, `deleteUser`, `duplicateProker`,
+`saveEvaluasi`, `deleteEvaluasi`, `addUser`, `resetUserPin`, `editUser`, `deleteUser`,
 `bulkImportUsers`, `bulkImportProker`, `getNotifSummary`, `markNotifikasiDibaca`,
 `getLoginHistory`, `getMyLoginHistory`, `getAuditLog`, semua `export*`, dll.
 

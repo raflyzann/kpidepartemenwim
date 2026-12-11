@@ -74,7 +74,16 @@ $config = [
     })(),
 
     'upload_dir'  => __DIR__ . '/../storage/uploads/lpj/',
-    'upload_url'  => (string)$env('KPI_UPLOAD_URL', ''),
+    'upload_url'  => (function () use ($env) {
+        $configured = (string)$env('KPI_UPLOAD_URL', '');
+        if ($configured !== '') return $configured;
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+        $dir = ($dir === '/' || $dir === '.') ? '' : rtrim($dir, '/');
+        return ($https ? 'https://' : 'http://') . $host . $dir . '/storage/uploads/lpj/';
+    })(),
 ];
 
 // local.php dipakai lebih dulu agar .env/environment bisa menimpanya.

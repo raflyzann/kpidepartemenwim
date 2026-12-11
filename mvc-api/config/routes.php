@@ -12,6 +12,8 @@
 use App\Controllers\AuthController;
 use App\Controllers\DataController;
 use App\Controllers\DepartemenController;
+use App\Controllers\ProkerController;
+use App\Controllers\RealisasiController;
 
 return [
     'ping'                  => [AuthController::class, 'ping',              'public' => true],
@@ -25,4 +27,22 @@ return [
     'addDepartemen'         => [DepartemenController::class, 'add'],
     'editDepartemen'        => [DepartemenController::class, 'edit'],
     'deleteDepartemen'      => [DepartemenController::class, 'delete'],
+
+    'addProker'             => [ProkerController::class, 'add'],
+    'editProker'            => [ProkerController::class, 'edit'],
+    'editProkerTanggalRencana' => [ProkerController::class, 'editSchedule'],
+    'deleteProker'          => [ProkerController::class, 'delete'],
+    'softDeleteProker'      => [ProkerController::class, 'delete'],
+    'restoreProker'         => [ProkerController::class, 'restore'],
+    'approveProker'         => [ProkerController::class, 'approve'],
+    'rejectProker'          => [ProkerController::class, 'reject'],
+    'updateProkerRealisasi' => [ProkerController::class, 'updateStatus'],
+    'duplicateProker'       => [ProkerController::class, 'duplicate'],
+    'getRealisasiLogByProker' => [ProkerController::class, 'logs'],
+
+    'addRealisasiLog'       => [RealisasiController::class, 'add'],
+    'updateRealisasiLog'    => [RealisasiController::class, 'edit'],
+    'approveRealisasiLog'   => [RealisasiController::class, 'approve'],
+    'rejectRealisasiLog'    => [RealisasiController::class, 'reject'],
+    'deleteRealisasiLog'    => [RealisasiController::class, 'delete'],
 ];
