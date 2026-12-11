@@ -1,0 +1,2 @@
+# Jangan biarkan file demo.sqlite / cadangan diakses langsung
+Require all denied

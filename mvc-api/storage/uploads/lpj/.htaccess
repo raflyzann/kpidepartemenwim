@@ -1,0 +1,4 @@
+# Cegah eksekusi skrip di folder upload
+Options -Indexes -ExecCGI
+AddHandler cgi-script .php .pl .py .jsp .asp .sh .cgi
+Require all granted

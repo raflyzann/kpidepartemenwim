@@ -1,0 +1,13 @@
+{
+  "name": "kpi-departemen-wim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend KPI Departemen WIM + build pipeline (MVC API di mvc-api/)",
+  "scripts": {
+    "build:frontend": "node tools/build-frontend.mjs",
+    "seed:sqlite": "php mvc-api/tools/seed_sqlite.php"
+  },
+  "devDependencies": {
+    "terser": "^5.39.0"
+  }
+}

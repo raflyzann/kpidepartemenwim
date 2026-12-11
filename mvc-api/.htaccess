@@ -1,0 +1,7 @@
+# Minimal & aman untuk CWP: hanya rewrite.
+# Jangan tambahkan directive Options / DirectoryIndex / Require di sini:
+# sebagian CWP menolaknya lewat AllowOverride → 500 Internal Server Error.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+mvc-api/config/local.php
+mvc-api/storage/*.sqlite
+mvc-api/storage/*.sqlite-journal
+*.log
+.DS_Store

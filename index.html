@@ -2508,7 +2508,7 @@
     <script>
         (function () {
             // URL endpoint API backend cPanel (index.php)
-            const API_URL = "https://kpidepartemen.wahdahislamiyahmakassar.my.id/index.php";
+            const API_URL = "https://kpidepartemen.wahdahislamiyahmakassar.my.id/kpi-api/";
 
             const Auth = {
                 setToken: (token) => sessionStorage.setItem('kpi_token', token),
@@ -2591,6 +2591,28 @@
                 statusChartInstance: null,
                 notifications: [],
                 notifikasi: []
+            };
+
+            // ==========================================
+            // SERVER-AUTHORITATIVE KETERCAPAIAN
+            // Capaian Umum/Primer dihitung di backend, bukan di browser.
+            // Cache ini hanya menampung salinan hasil server (bukan sumber kebenaran).
+            // ==========================================
+            const ServerKetercapaian = {
+                cache: {},
+                key: (year) => String(year || 'all'),
+                get: function (year) { return this.cache[this.key(year)] || null; },
+                fetch: async function (year) {
+                    const k = this.key(year);
+                    if (this.cache[k]) return this.cache[k];
+                    const payload = year ? { filterYear: year } : {};
+                    const res = await apiService('getKetercapaianTarget', payload);
+                    if (res && res.success && res.data) {
+                        this.cache[k] = res.data;
+                    }
+                    return this.cache[k] || null;
+                },
+                clear: function () { this.cache = {}; }
             };
 
             // MOCK DATABASE FALLBACK (For offline browser preview / testing)
@@ -2890,7 +2912,7 @@
                             ];
                             const rows = (MOCK_DB.proker || []).filter(p => String(p.is_deleted || 'false') !== 'true').map(p => {
                                 const pLogs = logsByProker[String(p.id_proker)] || [];
-                                const skor = hitungSkorProker(p, pLogs);
+                                const skor = skorProkerAuthoritative(p, pLogs);
                                 const target = parseFloat(p.target_angka || 0) || 0;
                                 const real = parseFloat(p.realisasi_angka || 0) || 0;
                                 const capaian = target > 0 ? Math.round((real / target) * 100) : 0;
@@ -3047,7 +3069,7 @@
                                     prk.status_proker = 'Berjalan';
                                 }
                                 prk.updated_at = new Date().toISOString().replace('T', ' ').slice(0, 19);
-                                const skor = hitungSkorProker(prk, approved);
+                                const skor = skorProkerAuthoritative(prk, approved);
                                 Object.assign(prk, skor);
                                 return {
                                     id_proker: prk.id_proker,
@@ -3435,6 +3457,27 @@
                 };
             }
 
+            // =====================================================================
+            // SERVER-AUTHORITATIVE SCORE
+            // Jika backend sudah mengirim field skor, pakai nilai itu apa adanya.
+            // Perhitungan di browser HANYA fallback (mode offline / MOCK_DB).
+            // Mengubah fungsi ini di DevTools tidak mengubah data di server.
+            // =====================================================================
+            function skorProkerAuthoritative(proker, logs, today = new Date()) {
+                if (proker && proker.nilai_akhir !== undefined &&
+                    proker.nilai_dasar !== undefined &&
+                    proker.status_ketepatan !== undefined) {
+                    return {
+                        nilai_dasar: Number(proker.nilai_dasar) || 0,
+                        penalti_waktu: Number(proker.penalti_waktu) || 0,
+                        nilai_akhir: Number(proker.nilai_akhir) || 0,
+                        hari_terlambat: Number(proker.hari_terlambat) || 0,
+                        status_ketepatan: proker.status_ketepatan
+                    };
+                }
+                return hitungSkorProker(proker, logs, today);
+            }
+
             function getStatusKetepatanBadge(status) {
                 switch (status) {
                     case 'Tepat Waktu':
@@ -3492,6 +3535,11 @@
 
             // Single source of truth untuk capaian Umum & Primer per departemen dan organisasi
             function hitungKetercapaianDepartemen(prokerList, logsByProker, depts, filterYear) {
+                // Pakai hasil kalkulasi server bila tersedia; perhitungan lokal
+                // di bawah ini hanya fallback saat backend belum merespons.
+                const serverResult = ServerKetercapaian.get(filterYear);
+                if (serverResult) return serverResult;
+
                 const list = prokerList || appState.proker || [];
                 const logsMap = logsByProker || {};
                 const deptList = depts || appState.departemen || [];
@@ -3544,7 +3592,7 @@
                     const pLogs = logsMap[String(p.id_proker)] || [];
                     let skor;
                     if (pLogs && pLogs.length > 0) {
-                        skor = hitungSkorProker(p, pLogs);
+                        skor = skorProkerAuthoritative(p, pLogs);
                     } else if (p.nilai_akhir !== undefined && p.nilai_dasar !== undefined) {
                         skor = {
                             nilai_dasar: Number(p.nilai_dasar) || 0,
@@ -3554,7 +3602,7 @@
                             status_ketepatan: p.status_ketepatan || 'Tepat Waktu'
                         };
                     } else {
-                        skor = hitungSkorProker(p, pLogs);
+                        skor = skorProkerAuthoritative(p, pLogs);
                     }
 
                     const kat = (p.kategori_target === 'Primer') ? 'Primer' : 'Umum';
@@ -4142,7 +4190,7 @@
                         });
                         appState.proker.forEach(p => {
                             if (p.nilai_akhir === undefined) {
-                                const skor = hitungSkorProker(p, logsMap[String(p.id_proker)] || []);
+                                const skor = skorProkerAuthoritative(p, logsMap[String(p.id_proker)] || []);
                                 Object.assign(p, skor);
                             }
                         });
@@ -4175,6 +4223,20 @@
                         appState._deptMap = null;
                         ensureProkerScores();
                         AppCache.set(user.role, user.id_user, res.data);
+
+                        // Ambil capaian target dari server (authoritative).
+                        // Fallback lokal tetap ada bila API belum tersedia.
+                        ServerKetercapaian.clear();
+                        const yearsToFetch = new Set(['']);
+                        (appState.proker || []).forEach(function (p) {
+                            const ds = p.tanggal_mulai || p.tanggal_selesai || p.updated_at || '';
+                            if (ds) yearsToFetch.add(String(ds).slice(0, 4));
+                        });
+                        Promise.all(Array.from(yearsToFetch).map(function (y) {
+                            return ServerKetercapaian.fetch(y).catch(function () { return null; });
+                        })).then(function () {
+                            renderActiveViews(user, null);
+                        });
 
                         populateDeptSelects();
                         renderActiveViews(user, defaultView);
@@ -4827,7 +4889,7 @@
                     const isProkerPending = p.status_proker === 'Menunggu Persetujuan';
 
                     let persen = calculatePersen(p.realisasi_angka, p.target_angka);
-                    let skor = hitungSkorProker(p, logs);
+                    let skor = skorProkerAuthoritative(p, logs);
                     let statusBadge = getStatusBadgeClasses(p.status_proker);
 
                     let catatanHtml = (p.status_proker === 'Ditolak' && p.catatan_admin)
@@ -6038,7 +6100,7 @@
                 visibleProker.forEach(p => {
                     let persen = calculatePersen(p.realisasi_angka, p.target_angka);
                     let pLogs = logsByProker[String(p.id_proker)] || [];
-                    let skor = hitungSkorProker(p, pLogs);
+                    let skor = skorProkerAuthoritative(p, pLogs);
                     let tlClass = getTrafficLightClasses(persen);
                     let statusBadge = getStatusBadgeClasses(p.status_proker);
 
@@ -6131,7 +6193,7 @@
                     if (!INCLUDE_UNFINISHED && p.status_proker !== 'Disetujui') return;
 
                     const pLogs = logsByProker[String(p.id_proker)] || [];
-                    const skor = hitungSkorProker(p, pLogs);
+                    const skor = skorProkerAuthoritative(p, pLogs);
                     if (kat === 'Primer') {
                         scoresPrimer.push(skor.nilai_akhir);
                     } else {
@@ -6270,7 +6332,7 @@
                     let persen = calculatePersen(p.realisasi_angka, p.target_angka);
                     sumPersen += persen;
                     let pLogs = importLogsByProker[String(p.id_proker)] || [];
-                    let skor = hitungSkorProker(p, pLogs);
+                    let skor = skorProkerAuthoritative(p, pLogs);
                     let tlClass = getTrafficLightClasses(persen);
                     let statusBadge = getStatusBadgeClasses(p.status_proker);
 
@@ -6725,7 +6787,7 @@
                 }
 
                 const updateModalScoreSummary = (currentLogs) => {
-                    const skor = hitungSkorProker(p, currentLogs);
+                    const skor = skorProkerAuthoritative(p, currentLogs);
                     const elDasar = document.getElementById('modalScoreNilaiDasar');
                     if (elDasar) elDasar.innerText = skor.nilai_dasar;
                     const elPen = document.getElementById('modalScorePenalti');

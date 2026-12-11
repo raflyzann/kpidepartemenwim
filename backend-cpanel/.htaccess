@@ -1,0 +1,17 @@
+# KPI Departemen - .htaccess
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+</IfModule>
+
+# Pastikan file LPJ di-serve inline untuk preview di browser tab baru
+<IfModule mod_headers.c>
+    <FilesMatch "\.(pdf|jpg|jpeg|png|gif|webp)$">
+        Header set Content-Disposition "inline"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,17 @@
+# Uploads Directory .htaccess
+# Melindungi uploads dan memastikan preview inline untuk berkas LPJ
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(pdf|jpg|jpeg|png|gif|webp)$">
+        Header set Content-Disposition "inline"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
